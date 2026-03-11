@@ -112,7 +112,7 @@ export default function HeroSection() {
           {/* Right Visual Element (Flip Card) */}
           <div className="w-full lg:w-1/2 flex justify-center lg:justify-end z-10 pt-10 lg:pt-0">
             {/* The Floating Container (handles up-down movement safely without overriding rotateY) */}
-            <div className="animate-float">
+            <div className="hero-visual-float">
               {/* Perspective Container (Interactive) */}
               <div
                 className="group relative cursor-pointer w-[300px] h-[300px] sm:w-[400px] sm:h-[400px]"
@@ -120,7 +120,7 @@ export default function HeroSection() {
                 onClick={() => setIsFlipped(!isFlipped)}
               >
                 {/* Tooltip prompt bouncing above */}
-                <div className="absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap bg-neon-pink/10 border border-neon-pink/50 text-neon-pink text-[10px] sm:text-xs px-4 py-1.5 rounded-full animate-bounce backdrop-blur-md opacity-80 group-hover:opacity-100 transition-opacity z-20 pointer-events-none box-glow">
+                <div className="hero-tooltip absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap bg-neon-pink/10 border border-neon-pink/50 text-neon-pink text-[10px] sm:text-xs px-4 py-1.5 rounded-full backdrop-blur-md opacity-80 group-hover:opacity-100 transition-opacity z-20 pointer-events-none box-glow">
                   {isFlipped ? "Tap to close" : "Tap to reveal profile"}
                 </div>
 
@@ -138,9 +138,9 @@ export default function HeroSection() {
                     style={{ backfaceVisibility: "hidden" }}
                   >
                     {/* Animated Rings */}
-                    <div className="absolute inset-0 rounded-full border border-neon-pink/30 blur-[1px] animate-[spin_12s_linear_infinite]" />
-                    <div className="absolute inset-4 rounded-full border-2 border-dashed border-neon-pink/40 animate-[spin_18s_linear_infinite_reverse]" />
-                    <div className="absolute inset-10 rounded-full border border-[#22d3ee]/30 blur-[1px] animate-[spin_10s_linear_infinite]" />
+                    <div className="hero-orbit-ring hero-orbit-ring-one absolute inset-0 rounded-full border border-neon-pink/30 blur-[1px]" />
+                    <div className="hero-orbit-ring hero-orbit-ring-two absolute inset-4 rounded-full border-2 border-dashed border-neon-pink/40" />
+                    <div className="hero-orbit-ring hero-orbit-ring-three absolute inset-10 rounded-full border border-[#22d3ee]/30 blur-[1px]" />
 
                     {/* Center Glowing Orb */}
                     <div className="relative w-40 h-40 sm:w-52 sm:h-52 rounded-full border border-white/20 box-glow bg-gradient-to-br from-neon-pink/20 to-[#22d3ee]/20 flex items-center justify-center backdrop-blur-md overflow-hidden transition-all duration-500 hover:shadow-[0_0_50px_rgba(255,0,127,0.5)]">
@@ -149,19 +149,19 @@ export default function HeroSection() {
                     </div>
 
                     {/* Floating badges */}
-                    <div className="hero-badge hero-badge-ai absolute top-8 -left-2 sm:-left-6 glass px-3 py-2 rounded-lg border border-neon-pink flex items-center gap-2 animate-[float_4s_ease-in-out_infinite]">
+                    <div className="hero-badge hero-badge-ai hero-badge-float-one absolute top-8 -left-2 sm:-left-6 glass px-3 py-2 rounded-lg border border-neon-pink flex items-center gap-2">
                       <Brain weight="fill" className="text-neon-pink text-xl text-glow" />
                       <span className="text-xs font-bold text-white">AI Engineer</span>
                     </div>
-                    <div className="hero-badge hero-badge-ml absolute top-24 -right-4 sm:-right-8 glass px-3 py-2 rounded-lg border border-neon-pink flex items-center gap-2 animate-[float_4.8s_ease-in-out_infinite_0.2s]">
+                    <div className="hero-badge hero-badge-ml hero-badge-float-two absolute top-24 -right-4 sm:-right-8 glass px-3 py-2 rounded-lg border border-neon-pink flex items-center gap-2">
                       <Cpu weight="fill" className="text-neon-pink text-xl text-glow" />
                       <span className="text-xs font-bold text-white">Machine Learning</span>
                     </div>
-                    <div className="hero-badge hero-badge-python absolute bottom-20 -right-2 sm:-right-6 glass px-3 py-2 rounded-lg border border-neon-pink flex items-center gap-2 animate-[float_5s_ease-in-out_infinite_0.5s]">
+                    <div className="hero-badge hero-badge-python hero-badge-float-three absolute bottom-20 -right-2 sm:-right-6 glass px-3 py-2 rounded-lg border border-neon-pink flex items-center gap-2">
                       <Code weight="fill" className="text-neon-pink text-xl text-glow" />
                       <span className="text-xs font-bold text-white">Python</span>
                     </div>
-                    <div className="hero-badge hero-badge-ds absolute bottom-12 -left-4 sm:-left-8 glass px-3 py-2 rounded-lg border border-neon-pink flex items-center gap-2 animate-[float_5.4s_ease-in-out_infinite_0.7s]">
+                    <div className="hero-badge hero-badge-ds hero-badge-float-four absolute bottom-12 -left-4 sm:-left-8 glass px-3 py-2 rounded-lg border border-neon-pink flex items-center gap-2">
                       <ChartLineUp weight="fill" className="text-neon-pink text-xl text-glow" />
                       <span className="text-xs font-bold text-white">Data Scientist</span>
                     </div>
@@ -176,8 +176,8 @@ export default function HeroSection() {
                     }}
                   >
                     {/* Background rings for photo */}
-                    <div className="absolute inset-2 rounded-full border-2 border-neon-pink opacity-50 blur-[2px] animate-[spin_8s_linear_infinite]" />
-                    <div className="absolute inset-6 rounded-full border border-neon-pink opacity-30 animate-[spin_12s_linear_infinite_reverse]" />
+                    <div className="hero-orbit-ring hero-orbit-ring-photo-one absolute inset-2 rounded-full border-2 border-neon-pink opacity-50 blur-[2px]" />
+                    <div className="hero-orbit-ring hero-orbit-ring-photo-two absolute inset-6 rounded-full border border-neon-pink opacity-30" />
 
                     <div className="relative w-full h-full rounded-full overflow-hidden border-2 border-neon-pink box-glow bg-card-bg shadow-xl">
                       <Image

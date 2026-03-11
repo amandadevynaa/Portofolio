@@ -9,6 +9,8 @@ const STATUS_STYLES = {
   error: "text-rose-400",
 };
 
+const CONTACT_TARGET_EMAIL = "amandadevyana16@gmail.com";
+
 export default function ContactModal({ open, onClose }) {
   const formRef = useRef(null);
   const [status, setStatus] = useState(null); // null | 'sending' | 'success' | 'error'
@@ -77,13 +79,20 @@ export default function ContactModal({ open, onClose }) {
         }),
       });
 
+      const body = await res.json().catch(() => ({}));
+
       if (!res.ok) {
-        const body = await res.json().catch(() => ({}));
         throw new Error(body.error || "Failed to send message");
       }
 
+      if (body.fallback && body.mailtoUrl) {
+        window.location.href = body.mailtoUrl;
+      }
+
       setStatus("success");
-      setStatusMsg("Message sent successfully! 🎉");
+      setStatusMsg(
+        body.message || `Message sent successfully to ${body.targetEmail || CONTACT_TARGET_EMAIL}!`
+      );
       form.reset();
 
       setTimeout(() => onClose(), 1400);
@@ -116,6 +125,10 @@ export default function ContactModal({ open, onClose }) {
         </div>
 
         <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
+          <p className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white/70">
+            Pesan akan dikirim ke <span className="font-semibold text-neon-pink">{CONTACT_TARGET_EMAIL}</span>
+          </p>
+
           {/* Honeypot */}
           <input
             type="text"

@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 
+const CONTACT_EMAIL = "amandadevyana16@gmail.com";
+
 function escapeHtml(value) {
   return String(value)
     .replace(/&/g, "&amp;")
@@ -11,6 +13,22 @@ function escapeHtml(value) {
 
 function isValidEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function buildMailtoUrl({ email, subject, message, name }) {
+  const lines = [
+    `Nama: ${name}`,
+    `Email: ${email}`,
+    "",
+    message,
+  ];
+
+  const params = new URLSearchParams({
+    subject: `[Portfolio] ${subject}`,
+    body: lines.join("\n"),
+  });
+
+  return `mailto:${CONTACT_EMAIL}?${params.toString()}`;
 }
 
 export async function POST(request) {
@@ -35,12 +53,18 @@ export async function POST(request) {
   }
 
   const resendApiKey = process.env.RESEND_API_KEY;
-  if (!resendApiKey) {
-    return NextResponse.json({ error: "RESEND_API_KEY belum diatur" }, { status: 500 });
-  }
-
-  const toEmail = process.env.CONTACT_TO_EMAIL || "amandadevyana16@gmail.com";
+  const toEmail = process.env.CONTACT_TO_EMAIL || CONTACT_EMAIL;
   const fromEmail = process.env.CONTACT_FROM_EMAIL || "Portfolio Contact <onboarding@resend.dev>";
+
+  if (!resendApiKey) {
+    return NextResponse.json({
+      success: true,
+      fallback: true,
+      targetEmail: toEmail,
+      mailtoUrl: buildMailtoUrl({ email, subject, message, name }),
+      message: `Email client akan dibuka untuk mengirim ke ${toEmail}`,
+    });
+  }
 
   const safeName = escapeHtml(name);
   const safeEmail = escapeHtml(email);
@@ -75,8 +99,14 @@ export async function POST(request) {
       return NextResponse.json({ error: `Resend error: ${errText}` }, { status: 502 });
     }
 
-    return NextResponse.json({ success: true });
+    return NextResponse.json({ success: true, targetEmail: toEmail });
   } catch {
-    return NextResponse.json({ error: "Gagal mengirim email" }, { status: 500 });
+    return NextResponse.json({
+      success: true,
+      fallback: true,
+      targetEmail: toEmail,
+      mailtoUrl: buildMailtoUrl({ email, subject, message, name }),
+      message: `Kirim otomatis gagal. Email client akan dibuka untuk mengirim ke ${toEmail}`,
+    });
   }
 }

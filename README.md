@@ -20,6 +20,31 @@ You can start editing the page by modifying `app/page.js`. The page auto-updates
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Contact Form Setup
+
+The contact form is configured to send messages to `amandadevyana16@gmail.com`.
+
+To enable automatic sending with Resend:
+
+```bash
+cp .env.example .env.local
+```
+
+Then fill in these variables in `.env.local`:
+
+```env
+RESEND_API_KEY=your_resend_api_key_here
+CONTACT_TO_EMAIL=amandadevyana16@gmail.com
+CONTACT_FROM_EMAIL=Portfolio Contact <onboarding@resend.dev>
+```
+
+Notes:
+
+- `RESEND_API_KEY` is required for automatic sending.
+- `CONTACT_TO_EMAIL` is already set to `amandadevyana16@gmail.com`.
+- `CONTACT_FROM_EMAIL` should use a sender address allowed by your Resend setup.
+- If `RESEND_API_KEY` is missing, the form will fall back to opening the user's email app with a prefilled message.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
