@@ -30,11 +30,10 @@ export default function ProjectsSection({ onOpenCertificates }) {
         <div className="projects-switch flex justify-center gap-4 mb-10 reveal-up" style={{ "--reveal-delay": "60ms" }}>
           <button
             onClick={() => setTab("projects")}
-            className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 ${
-              tab === "projects"
+            className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 ${tab === "projects"
                 ? "bg-neon-pink text-white shadow-[0_0_20px_rgba(255,0,127,0.4)]"
                 : "bg-white/5 text-gray-400 border border-white/10 hover:border-neon-pink/40"
-            }`}
+              }`}
           >
             <Folder weight="bold" /> Projects
           </button>
@@ -43,11 +42,10 @@ export default function ProjectsSection({ onOpenCertificates }) {
               setTab("certificates");
               onOpenCertificates?.();
             }}
-            className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 ${
-              tab === "certificates"
+            className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 ${tab === "certificates"
                 ? "bg-neon-pink text-white shadow-[0_0_20px_rgba(255,0,127,0.4)]"
                 : "bg-white/5 text-gray-400 border border-white/10 hover:border-neon-pink/40"
-            }`}
+              }`}
           >
             <Certificate weight="bold" /> Certificates
           </button>
@@ -62,8 +60,8 @@ export default function ProjectsSection({ onOpenCertificates }) {
                 href={p.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group reveal-up bg-card-bg border border-white/10 rounded-2xl overflow-hidden hover:border-neon-pink/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(255,0,127,0.15)] flex flex-col"
-                style={{ "--reveal-delay": `${i * 100}ms` }}
+                className="group animate-[fadeIn_0.5s_ease] bg-card-bg border border-white/10 rounded-2xl overflow-hidden hover:border-neon-pink/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(255,0,127,0.15)] flex flex-col"
+                style={{ animationFillMode: "both", animationDelay: `${i * 100}ms` }}
               >
                 {/* Image */}
                 <div className="relative h-48 overflow-hidden bg-white/5">

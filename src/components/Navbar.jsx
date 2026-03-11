@@ -24,9 +24,8 @@ export default function Navbar({ onContactClick }) {
   return (
     <nav
       id="navbar"
-      className={`fixed w-full z-50 glass transition-all duration-300 ${
-        scrolled ? "shadow-lg shadow-neon-pink/10" : ""
-      }`}
+      className={`fixed w-full z-[100] glass transition-all duration-300 ${scrolled ? "shadow-lg shadow-neon-pink/10" : ""
+        }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">

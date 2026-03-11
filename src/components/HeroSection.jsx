@@ -63,20 +63,13 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="min-h-[calc(100vh-5rem)] flex items-center relative overflow-hidden py-8 sm:py-10"
+      className="min-h-[calc(100vh-5rem)] flex items-center relative overflow-hidden pt-28 pb-8 sm:pt-32 sm:pb-10"
     >
-      {/* Decorative orb */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-neon-pink rounded-full mix-blend-screen filter blur-[120px] opacity-20 animate-pulse-slow" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-12">
           {/* Text */}
           <div className="w-full lg:w-1/2 flex flex-col justify-center text-center lg:text-left z-10">
-            <div className="inline-block mb-4">
-              <span className="bg-gray-900 border border-neon-pink text-neon-pink px-4 py-1 rounded-full text-sm font-medium tracking-wide box-glow">
-                System Online. Status: Ready.
-              </span>
-            </div>
             <h1 className="hero-title text-5xl sm:text-6xl lg:text-7xl font-bold mb-4">
               <span className="hero-greeting block text-gray-400 text-3xl sm:text-4xl mb-2 font-normal">
                 Hello, I&apos;m
@@ -115,39 +108,36 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Profile Image */}
+          {/* Right Visual Element */}
           <div className="w-full lg:w-1/2 flex justify-center lg:justify-end z-10 pt-10 lg:pt-0">
-            <div className="hero-avatar-wrap relative w-72 h-72 sm:w-96 sm:h-96 animate-float">
-              <div className="absolute inset-0 rounded-full border-2 border-neon-pink opacity-50 blur-[2px] animate-[spin_8s_linear_infinite]" />
-              <div className="absolute inset-4 rounded-full border border-neon-pink opacity-30 animate-[spin_12s_linear_infinite_reverse]" />
+            <div className="hero-avatar-wrap relative w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] animate-float flex items-center justify-center">
+              {/* Animated Rings */}
+              <div className="absolute inset-0 rounded-full border border-neon-pink/30 blur-[1px] animate-[spin_12s_linear_infinite]" />
+              <div className="absolute inset-4 rounded-full border-2 border-dashed border-neon-pink/40 animate-[spin_18s_linear_infinite_reverse]" />
+              <div className="absolute inset-10 rounded-full border border-[#22d3ee]/30 blur-[1px] animate-[spin_10s_linear_infinite]" />
 
-              <div className="absolute inset-8 rounded-full overflow-hidden border-2 border-neon-pink box-glow bg-card-bg flex items-center justify-center relative group">
-                <Image
-                  src="/images/whatsapp-image-2026-03-05-at-02.31.21.webp"
-                  alt="Amanda Devyana Profile"
-                  fill
-                  className="object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500 mix-blend-luminosity hover:mix-blend-normal"
-                  priority
-                />
-                <div className="absolute inset-0 bg-[linear-gradient(transparent_50%,rgba(0,0,0,0.25)_50%)] bg-[length:100%_4px] pointer-events-none opacity-50" />
+              {/* Center Glowing Orb */}
+              <div className="relative w-40 h-40 sm:w-52 sm:h-52 rounded-full border border-white/20 box-glow bg-gradient-to-br from-neon-pink/20 to-[#22d3ee]/20 flex items-center justify-center group backdrop-blur-md overflow-hidden transition-all duration-500 hover:shadow-[0_0_50px_rgba(255,0,127,0.5)]">
+                <div className="absolute inset-0 bg-neon-pink mix-blend-overlay filter blur-[30px] opacity-40 group-hover:opacity-70 transition-opacity duration-700" />
+                <Brain weight="duotone" className="text-white w-20 h-20 sm:w-24 sm:h-24 drop-shadow-[0_0_20px_rgba(255,255,255,0.8)] transform group-hover:scale-110 group-hover:rotate-3 transition-all duration-500" />
               </div>
 
               {/* Floating badges */}
-              <div className="hero-badge hero-badge-ai absolute top-10 -left-6 glass px-3 py-2 rounded-lg border border-neon-pink flex items-center gap-2 animate-[float_4s_ease-in-out_infinite]">
+              <div className="hero-badge hero-badge-ai absolute top-8 -left-2 sm:-left-6 glass px-3 py-2 rounded-lg border border-neon-pink flex items-center gap-2 animate-[float_4s_ease-in-out_infinite]">
                 <Brain weight="fill" className="text-neon-pink text-xl text-glow" />
-                <span className="text-xs font-bold">AI Engineer</span>
+                <span className="text-xs font-bold text-white">AI Engineer</span>
               </div>
-              <div className="hero-badge hero-badge-ml absolute top-24 -right-7 glass px-3 py-2 rounded-lg border border-neon-pink flex items-center gap-2 animate-[float_4.8s_ease-in-out_infinite_0.2s]">
+              <div className="hero-badge hero-badge-ml absolute top-24 -right-4 sm:-right-8 glass px-3 py-2 rounded-lg border border-neon-pink flex items-center gap-2 animate-[float_4.8s_ease-in-out_infinite_0.2s]">
                 <Cpu weight="fill" className="text-neon-pink text-xl text-glow" />
-                <span className="text-xs font-bold">Machine Learning</span>
+                <span className="text-xs font-bold text-white">Machine Learning</span>
               </div>
-              <div className="hero-badge hero-badge-python absolute bottom-16 -right-4 glass px-3 py-2 rounded-lg border border-neon-pink flex items-center gap-2 animate-[float_5s_ease-in-out_infinite_0.5s]">
+              <div className="hero-badge hero-badge-python absolute bottom-20 -right-2 sm:-right-6 glass px-3 py-2 rounded-lg border border-neon-pink flex items-center gap-2 animate-[float_5s_ease-in-out_infinite_0.5s]">
                 <Code weight="fill" className="text-neon-pink text-xl text-glow" />
-                <span className="text-xs font-bold">Python</span>
+                <span className="text-xs font-bold text-white">Python</span>
               </div>
-              <div className="hero-badge hero-badge-ds absolute bottom-9 -left-5 glass px-3 py-2 rounded-lg border border-neon-pink flex items-center gap-2 animate-[float_5.4s_ease-in-out_infinite_0.7s]">
+              <div className="hero-badge hero-badge-ds absolute bottom-12 -left-4 sm:-left-8 glass px-3 py-2 rounded-lg border border-neon-pink flex items-center gap-2 animate-[float_5.4s_ease-in-out_infinite_0.7s]">
                 <ChartLineUp weight="fill" className="text-neon-pink text-xl text-glow" />
-                <span className="text-xs font-bold">Data Scientist</span>
+                <span className="text-xs font-bold text-white">Data Scientist</span>
               </div>
             </div>
           </div>

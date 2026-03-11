@@ -21,7 +21,7 @@ export default function SkillsSection() {
           {skills.map((cat, ci) => (
             <div
               key={cat.title}
-              className="reveal-up bg-white/[0.03] border border-white/10 rounded-2xl p-6 hover:border-neon-pink/40 transition-all duration-300"
+              className="group reveal-up bg-white/[0.03] border border-white/10 rounded-2xl p-6 hover:border-neon-pink/40 hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(255,0,127,0.15)] transition-all duration-300"
               style={{ "--reveal-delay": `${ci * 80}ms` }}
             >
               <div className="flex items-center gap-3 mb-5">
@@ -32,7 +32,7 @@ export default function SkillsSection() {
                   <span className="text-neon-pink text-xs font-mono opacity-60">
                     {cat.number}
                   </span>
-                  <h3 className="text-lg font-bold text-white leading-tight">
+                  <h3 className="text-lg font-bold text-white group-hover:text-neon-pink transition-colors duration-300 leading-tight">
                     {cat.title}
                   </h3>
                 </div>
@@ -41,7 +41,7 @@ export default function SkillsSection() {
                 {cat.badges.map((b) => (
                   <span
                     key={b.label}
-                    className="bg-white/5 border border-white/10 text-gray-300 px-3 py-1 rounded-full text-xs font-medium hover:border-neon-pink/40 hover:text-neon-pink transition-colors duration-200 flex items-center gap-1.5"
+                    className="bg-white/5 border border-white/10 text-gray-300 px-3 py-1 rounded-full text-xs font-medium hover:bg-neon-pink/10 hover:border-neon-pink/40 hover:text-neon-pink transition-all duration-300 flex items-center gap-1.5 cursor-default hover:scale-105"
                   >
                     {b.Icon && <b.Icon size={14} weight="bold" />}
                     {b.label}
