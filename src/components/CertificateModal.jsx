@@ -47,8 +47,11 @@ export default function CertificateModal({ open, onClose }) {
 
   useEffect(() => {
     if (open) {
-      setPage(0);
-      setDetail(null);
+      const raf = requestAnimationFrame(() => {
+        setPage(0);
+        setDetail(null);
+      });
+      return () => cancelAnimationFrame(raf);
     }
   }, [open]);
 
