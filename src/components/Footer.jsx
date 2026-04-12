@@ -18,14 +18,29 @@ const NAV_LINKS = [
 
 export default function Footer() {
   return (
-    <footer 
-      className="relative py-12 md:py-16 z-10 bg-cover bg-center bg-no-repeat mt-10 md:mt-20 border-t border-cream-deep/60 shadow-inner" 
-      style={{ backgroundImage: "url('/images/footer-bg.jpg')" }}
-    >
-      {/* Efek putih / White overlay biar ga terlalu cerah */}
-      <div className="absolute inset-0 bg-white/75 backdrop-blur-[2px]"></div>
+    <footer className="relative z-10 w-full mt-10 md:mt-16 pt-32 pb-10 md:pt-48 md:pb-16 flex flex-col justify-end">
       
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
+      {/* The Scenery Background with Seamless Fade at the Top */}
+      <div 
+        className="absolute inset-0 z-0 bg-cover bg-bottom bg-no-repeat pointer-events-none"
+        style={{ 
+          backgroundImage: "url('/images/punyaku.jpg')",
+          maskImage: "linear-gradient(to bottom, transparent, black 25%, black 100%)",
+          WebkitMaskImage: "linear-gradient(to bottom, transparent, black 25%, black 100%)"
+        }}
+      ></div>
+      
+      {/* Very light smoke overlay to ensure text is visible without destroying the beautiful scenery */}
+      <div 
+        className="absolute inset-0 z-0 bg-white/20 backdrop-blur-[1px] pointer-events-none"
+        style={{
+          maskImage: "linear-gradient(to bottom, transparent, black 25%, black 100%)",
+          WebkitMaskImage: "linear-gradient(to bottom, transparent, black 25%, black 100%)"
+        }}
+      ></div>
+
+      {/* Footer Content */}
+      <div className="relative z-20 w-full max-w-6xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center md:text-left">
           
           {/* Brand */}
@@ -38,7 +53,7 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Menu / Links (yang bawah kasih menu) */}
+          {/* Menu / Links */}
           <div className="flex flex-wrap justify-center gap-x-5 gap-y-2">
             {NAV_LINKS.map(link => (
                <a 
@@ -60,7 +75,7 @@ export default function Footer() {
                   href={link.href} 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="text-brown-dark hover:text-accent transition-colors bg-white/60 p-2 rounded-full border border-brown-soft/20 hover:bg-white hover:shadow-sm"
+                  className="text-brown-dark hover:text-accent transition-colors bg-white/60 p-2 rounded-full border border-brown-soft/20 hover:bg-white hover:shadow-sm shadow-sm"
                   aria-label={link.label}
                 >
                   <link.icon size={20} weight="fill" />
