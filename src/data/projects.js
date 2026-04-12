@@ -4,7 +4,7 @@ export const projects = [
     description:
       "A Telegram bot that can respond to messages automatically, store member data, and provide information through bot commands.",
     image: "/images/telegram.webp",
-    href: "https://t.me/PHYDOBOT",
+    href: "https://t.me/Phyd0Bot",
     badge: "Bot",
     fallbackIcon: "TelegramLogo",
     tech: [
@@ -17,7 +17,7 @@ export const projects = [
     description:
       "A web app for ordering food online with a digital menu system and web-based order management.",
     image: "/images/qmeal.webp",
-    href: "https://qmeal.up.railway.app/",
+    href: "https://qmeal-one.vercel.app/",
     badge: "Web App",
     fallbackIcon: "Storefront",
     tech: [{ label: "Web App", icon: "Browser" }],

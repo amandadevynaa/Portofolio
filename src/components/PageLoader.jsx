@@ -28,7 +28,7 @@ export default function PageLoader() {
 
       setDone(true);
       document.body.classList.remove("is-loading");
-      window.setTimeout(() => setRemoved(true), 450);
+      window.setTimeout(() => setRemoved(true), 650);
     };
 
     rafId = requestAnimationFrame(animate);
