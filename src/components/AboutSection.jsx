@@ -9,7 +9,7 @@ import {
 } from "@phosphor-icons/react";
 
 const STATS = [
-  { icon: MapPin, label: "Semarang, ID", desc: "Location" },
+  { icon: MapPin, label: "Semarang, Indonesia", desc: "Location" },
   { icon: GraduationCap, label: "UDINUS", desc: "University" },
   { icon: Code, label: "AI & ML", desc: "Focus" },
   { icon: Sparkle, label: "Available", desc: "Status" },
@@ -73,20 +73,19 @@ export default function AboutSection() {
 
             <div className="space-y-4 text-brown-soft leading-relaxed text-[15px]">
               <p>
-                Saya adalah mahasiswa Informatika di Universitas Dian Nuswantoro
-                dengan passion yang kuat di bidang Artificial Intelligence, Machine
-                Learning, dan Data Science.
+                I am an Informatics student at Universitas Dian Nuswantoro with a
+                strong passion for Artificial Intelligence, Machine Learning, and
+                Data Science.
               </p>
               <p>
-                Saat ini fokus mempelajari Python, TensorFlow, dan berbagai teknik
-                analisis data modern. Saya percaya bahwa AI dan data dapat memberikan
-                dampak positif yang signifikan untuk menyelesaikan berbagai masalah
-                di dunia nyata.
+                I am currently focused on learning Python, TensorFlow, and modern
+                data analysis techniques. I believe AI and data can create
+                meaningful positive impact in solving real-world problems.
               </p>
               <p>
-                Aktif mengikuti berbagai program pembelajaran seperti IDCamp dari
-                Indosat dan IBM SkillsBuild untuk terus mengasah kemampuan dan
-                mengikuti perkembangan teknologi terkini.
+                I actively take part in learning programs such as IDCamp by
+                Indosat and IBM SkillsBuild to keep improving my skills and stay
+                current with technology trends.
               </p>
             </div>
 

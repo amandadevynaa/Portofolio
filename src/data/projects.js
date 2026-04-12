@@ -2,7 +2,7 @@ export const projects = [
   {
     title: "Telegram Bot PHYDOBOT",
     description:
-      "Bot Telegram yang dapat merespon pesan otomatis, menyimpan data member, serta memberikan informasi melalui command bot.",
+      "A Telegram bot that can respond to messages automatically, store member data, and provide information through bot commands.",
     image: "/images/telegram.webp",
     href: "https://t.me/PHYDOBOT",
     badge: "Bot",
@@ -15,7 +15,7 @@ export const projects = [
   {
     title: "QMeal App",
     description:
-      "Aplikasi web untuk memesan makanan secara online dengan sistem menu digital dan pengelolaan pesanan berbasis web.",
+      "A web app for ordering food online with a digital menu system and web-based order management.",
     image: "/images/qmeal.webp",
     href: "https://qmeal.up.railway.app/",
     badge: "Web App",
@@ -25,7 +25,7 @@ export const projects = [
   {
     title: "Chatbot AI Grobogan",
     description:
-      "Chatbot berbasis Artificial Intelligence yang memberikan informasi dan layanan digital terkait Kabupaten Grobogan.",
+      "An Artificial Intelligence chatbot that provides information and digital services related to Grobogan Regency.",
     image: "/images/bpn-grobogan.webp",
     href: "https://bpngrobogan.vercel.app/",
     badge: "AI / NLP",

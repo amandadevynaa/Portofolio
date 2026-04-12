@@ -17,7 +17,7 @@ function isValidEmail(email) {
 
 function buildMailtoUrl({ email, subject, message, name }) {
   const lines = [
-    `Nama: ${name}`,
+    `Name: ${name}`,
     `Email: ${email}`,
     "",
     message,
@@ -36,7 +36,7 @@ export async function POST(request) {
   try {
     data = await request.json();
   } catch {
-    return NextResponse.json({ error: "Format request tidak valid" }, { status: 400 });
+    return NextResponse.json({ error: "Invalid request format" }, { status: 400 });
   }
 
   const name = (data.name || "").trim();
@@ -45,11 +45,11 @@ export async function POST(request) {
   const message = (data.message || "").trim();
 
   if (!name || !email || !subject || !message) {
-    return NextResponse.json({ error: "Data belum lengkap" }, { status: 400 });
+    return NextResponse.json({ error: "Incomplete data" }, { status: 400 });
   }
 
   if (!isValidEmail(email)) {
-    return NextResponse.json({ error: "Format email tidak valid" }, { status: 400 });
+    return NextResponse.json({ error: "Invalid email format" }, { status: 400 });
   }
 
   const resendApiKey = process.env.RESEND_API_KEY;
@@ -62,7 +62,7 @@ export async function POST(request) {
       fallback: true,
       targetEmail: toEmail,
       mailtoUrl: buildMailtoUrl({ email, subject, message, name }),
-      message: `Email client akan dibuka untuk mengirim ke ${toEmail}`,
+      message: `The email client will open to send to ${toEmail}`,
     });
   }
 
@@ -84,10 +84,10 @@ export async function POST(request) {
         reply_to: email,
         subject: `[Portfolio] ${subject}`,
         html: `
-          <h2>Pesan Baru Dari Portfolio</h2>
-          <p><strong>Nama:</strong> ${safeName}</p>
+          <h2>New Message From the Portfolio</h2>
+          <p><strong>Name:</strong> ${safeName}</p>
           <p><strong>Email:</strong> ${safeEmail}</p>
-          <p><strong>Subjek:</strong> ${safeSubject}</p>
+          <p><strong>Subject:</strong> ${safeSubject}</p>
           <hr>
           <p>${safeMessage}</p>
         `,
@@ -106,7 +106,7 @@ export async function POST(request) {
       fallback: true,
       targetEmail: toEmail,
       mailtoUrl: buildMailtoUrl({ email, subject, message, name }),
-      message: `Kirim otomatis gagal. Email client akan dibuka untuk mengirim ke ${toEmail}`,
+      message: `Automatic sending failed. The email client will open to send to ${toEmail}`,
     });
   }
 }

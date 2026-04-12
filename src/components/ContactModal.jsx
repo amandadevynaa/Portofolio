@@ -23,21 +23,21 @@ export default function ContactModal({ open, onClose }) {
     
     const data = Object.fromEntries(new FormData(form));
 
-    // Validasi Isian
+    // Validate required fields
     if (!data.name?.trim() || !data.email?.trim() || !data.message?.trim()) {
       setStatus("error");
-      setStatusMsg("Tolong isi Nama, Email, dan Pesan terlebih dahulu.");
+      setStatusMsg("Please fill in your name, email, and message first.");
       return;
     }
     
     setStatus(null);
     setStatusMsg("");
 
-    const subject = encodeURIComponent("Pesan dari Portofolio Amanda Devyana");
-    const bodyText = `Halo perkenalkan saya ${data.name.trim()},\n\nPesan:\n${data.message.trim()}`;
+    const subject = encodeURIComponent("Message from Amanda Devyana's Portfolio");
+    const bodyText = `Hi, I\'m ${data.name.trim()},\n\nMessage:\n${data.message.trim()}`;
     
-    // Gunakan URL Web Compose dari Gmail langsung! 
-    // Ini menyelesaikan masalah tab "about:blank" dan bekerja sempurna meskipun pengunjung tidak punya aplikasi email.
+    // Use Gmail's web compose URL directly.
+    // This avoids the about:blank issue and works even if the visitor does not have a mail app.
     const gmailLink = `https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT_TARGET_EMAIL}&su=${subject}&body=${encodeURIComponent(bodyText)}`;
     
     window.open(gmailLink, "_blank");
@@ -95,14 +95,14 @@ export default function ContactModal({ open, onClose }) {
     setStatusMsg("Sending your message…");
 
     try {
-      // Payload untuk EmailJS REST API
+      // Payload for the EmailJS REST API
       const emailParams = {
         service_id: "service_3egwfx8",
         template_id: "template_nfof83r", 
-        user_id: "ZIjuhS_BDKRqWT146", // Perbaikan huruf besar "I"
+        user_id: "ZIjuhS_BDKRqWT146", // Corrected uppercase "I"
         template_params: {
-          from_name: data.name.trim(),      // WAJIB ADA di template
-          from_email: data.email.trim(),    // WAJIB ADA di template
+          from_name: data.name.trim(),      // Required in the template
+          from_email: data.email.trim(),    // Required in the template
           message: data.message.trim(),
         }
       };
@@ -115,11 +115,11 @@ export default function ContactModal({ open, onClose }) {
 
       if (!res.ok) {
         const errorText = await res.text();
-        throw new Error(`Error: ${errorText || "Periksa kembali Token/ID EmailJS kamu."}`);
+        throw new Error(`Error: ${errorText || "Please check your EmailJS token or ID."}`);
       }
 
       setStatus("success");
-      setStatusMsg("Pesan berhasil dikirim via EmailJS!");
+      setStatusMsg("Message sent successfully via EmailJS!");
       form.reset();
 
       setTimeout(() => onClose(), 2000);
@@ -155,7 +155,7 @@ export default function ContactModal({ open, onClose }) {
 
         <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
           <p className="rounded-xl border border-cream-deep bg-cream-warm px-4 py-3 text-sm text-brown-soft">
-            Pesan akan dikirim ke <span className="font-semibold text-accent">{CONTACT_TARGET_EMAIL}</span>
+            The message will be sent to <span className="font-semibold text-accent">{CONTACT_TARGET_EMAIL}</span>
           </p>
 
           {/* Honeypot */}
@@ -211,7 +211,7 @@ export default function ContactModal({ open, onClose }) {
           )}
 
           <div className="flex flex-col sm:flex-row gap-3 pt-2">
-            {/* Tombol Kirim EmailJS */}
+            {/* Send via EmailJS */}
             <button
               type="submit"
               disabled={status === "sending"}
@@ -220,16 +220,16 @@ export default function ContactModal({ open, onClose }) {
             >
               {status === "sending" ? (
                 <>
-                  <CircleNotch size={18} className="animate-spin" /> Mengirim...
+                  <CircleNotch size={18} className="animate-spin" /> Sending...
                 </>
               ) : (
                 <>
-                  Kirim via Form <PaperPlaneTilt weight="fill" size={16} />
+                  Send via Form <PaperPlaneTilt weight="fill" size={16} />
                 </>
               )}
             </button>
 
-            {/* Tombol Kirim Mailto */}
+            {/* Send via mailto */}
             <button
               type="button"
               onClick={handleMailto}
@@ -237,7 +237,7 @@ export default function ContactModal({ open, onClose }) {
               className="bg-transparent border-2 border-brown-dark/10 hover:border-accent hover:bg-cream-warm text-brown-dark flex-1 py-3.5 rounded-xl font-semibold flex items-center justify-center gap-2 transition-all text-sm"
               id="contact-modal-mailto"
             >
-              Kirim via Email <PaperPlaneTilt size={16} />
+              Send via Email <PaperPlaneTilt size={16} />
             </button>
           </div>
         </form>

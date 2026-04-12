@@ -1,23 +1,23 @@
 export const journeyItems = [
   {
-    period: "Jan 2026 - Saat ini",
-    title: "AI Engineer Cohort (Magang)",
+    period: "Jan 2026 - Present",
+    title: "AI Engineer Cohort (Internship)",
     subtitle: "Pijak in collaboration with IBM SkillsBuild",
     description:
-      "Menjalani program magang sekaligus bootcamp AI Engineer dengan pembelajaran terstruktur mulai dari fundamental AI, pengolahan data, sampai implementasi model pada studi kasus industri. Fokus utama saya ada di alur kerja end-to-end: data preparation, eksperimen model, evaluasi, dan penyusunan prototype solusi.",
+      "Participating in an internship alongside an AI Engineer bootcamp with structured learning from AI fundamentals and data processing to model implementation on industry case studies. My main focus is the end-to-end workflow: data preparation, model experimentation, evaluation, and building solution prototypes.",
   },
   {
     period: "2025",
-    title: "Program Beasiswa IDCamp 2025",
-    subtitle: "Alur Belajar Data Scientist",
+    title: "IDCamp Scholarship Program 2025",
+    subtitle: "Data Scientist Learning Path",
     description:
-      "Mengikuti jalur belajar Data Scientist secara intensif melalui beasiswa IDCamp. Materi yang dipelajari mencakup statistik dasar, data wrangling, exploratory data analysis, visualisasi data, serta pembangunan model Machine Learning untuk klasifikasi dan prediksi.",
+      "Following the Data Scientist learning path intensively through the IDCamp scholarship. The material covers basic statistics, data wrangling, exploratory data analysis, data visualization, and building Machine Learning models for classification and prediction.",
   },
   {
-    period: "2023 - Saat ini",
-    title: "Teknik Informatika",
+    period: "2023 - Present",
+    title: "Informatics Engineering",
     subtitle: "Universitas Dian Nuswantoro",
     description:
-      "Menempuh studi S1 Informatika dengan fondasi kuat pada algoritma, struktur data, basis data, rekayasa perangkat lunak, dan kecerdasan buatan. Dari perkuliahan ini saya membangun pola pikir problem solving yang terarah dan konsisten diterapkan ke project AI maupun pengembangan aplikasi.",
+      "Pursuing an undergraduate degree in Informatics with a strong foundation in algorithms, data structures, databases, software engineering, and artificial intelligence. Through these studies, I have built a problem-solving mindset that I apply consistently to AI projects and application development.",
   },
 ];

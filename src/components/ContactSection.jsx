@@ -28,8 +28,8 @@ export default function ContactSection({ onOpenContact }) {
           className="text-brown-soft text-base mb-8 reveal-up leading-relaxed"
           style={{ "--reveal-delay": "80ms" }}
         >
-          Saya terbuka untuk kolaborasi, diskusi proyek, atau sekadar bertukar
-          pikiran tentang AI & teknologi. Jangan ragu untuk menghubungi saya!
+          I&apos;m open to collaboration, project discussions, or simply
+          exchanging ideas about AI & technology. Feel free to reach out!
         </p>
 
         <button

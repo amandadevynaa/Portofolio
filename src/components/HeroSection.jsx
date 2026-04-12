@@ -99,8 +99,8 @@ export default function HeroSection() {
 
         {/* Description */}
         <p className="text-base sm:text-lg text-brown-soft leading-relaxed max-w-xl mx-auto mb-10">
-          Mahasiswa Informatika UDINUS yang passionate di bidang AI, Machine Learning,
-          dan Data Science. Membangun solusi berbasis AI yang impactful.
+          An Informatics student at UDINUS who is passionate about AI, Machine
+          Learning, and Data Science. Building AI-based solutions with real impact.
         </p>
 
         {/* CTA Buttons */}
