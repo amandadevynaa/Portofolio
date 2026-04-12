@@ -78,6 +78,14 @@ export default function LearningSection() {
                   <div className="overflow-hidden">
                     <div className="pt-3 text-brown-soft text-sm leading-relaxed">
                       {item.description}
+                      {item.certificate && (
+                        <div className="mt-4 pt-3 border-t border-cream-deep/60">
+                          <p className="text-xs font-semibold tracking-wide text-brown-dark/70 mb-2 uppercase">Sertifikat Kelulusan</p>
+                          <div className="bg-cream p-1.5 rounded-lg border border-cream-deep inline-block shadow-sm hover:shadow-md transition-shadow">
+                            <img src={item.certificate} alt="Sertifikat" className="max-w-[320px] w-full h-auto rounded pointer-events-none" />
+                          </div>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>

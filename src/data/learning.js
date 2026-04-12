@@ -12,6 +12,7 @@ export const journeyItems = [
     subtitle: "Alur Belajar Data Scientist",
     description:
       "Mengikuti jalur belajar Data Scientist secara intensif melalui beasiswa IDCamp. Materi yang dipelajari mencakup statistik dasar, data wrangling, exploratory data analysis, visualisasi data, serta pembangunan model Machine Learning untuk klasifikasi dan prediksi.",
+    certificate: "/images/cert-ml.png"
   },
   {
     period: "2023 - Saat ini",
