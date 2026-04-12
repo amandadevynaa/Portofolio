@@ -71,8 +71,8 @@ export default function ProjectsSection({ onOpenCertificates }) {
                 href={p.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group card-base overflow-hidden flex flex-col animate-[fadeIn_0.5s_ease]"
-                style={{ animationFillMode: "both", animationDelay: `${i * 100}ms` }}
+                className="group card-base overflow-hidden flex flex-col project-card-enter"
+                style={{ "--enter-delay": `${i * 80}ms` }}
                 id={`project-card-${i}`}
               >
                 {/* Image */}
@@ -83,6 +83,7 @@ export default function ProjectsSection({ onOpenCertificates }) {
                       alt={p.title}
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     />
                   ) : (
                     <div className="flex items-center justify-center h-full text-accent/30 text-5xl">

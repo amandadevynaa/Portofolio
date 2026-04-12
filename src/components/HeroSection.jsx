@@ -18,9 +18,38 @@ const PHRASES = [
 
 export default function HeroSection() {
   const [text, setText] = useState("");
+  const [animateTyping, setAnimateTyping] = useState(true);
   const phraseIdx = useRef(0);
   const letterIdx = useRef(0);
   const deleting = useRef(false);
+
+  useEffect(() => {
+    const media = window.matchMedia(
+      "(max-width: 768px), (pointer: coarse), (prefers-reduced-motion: reduce)"
+    );
+
+    const syncTypingMode = () => {
+      const shouldAnimate = !media.matches;
+      setAnimateTyping(shouldAnimate);
+
+      if (!shouldAnimate) {
+        setText(PHRASES[0]);
+        phraseIdx.current = 0;
+        letterIdx.current = 0;
+        deleting.current = false;
+      }
+    };
+
+    syncTypingMode();
+
+    if (media.addEventListener) {
+      media.addEventListener("change", syncTypingMode);
+      return () => media.removeEventListener("change", syncTypingMode);
+    }
+
+    media.addListener(syncTypingMode);
+    return () => media.removeListener(syncTypingMode);
+  }, []);
 
   const tick = useCallback(() => {
     const phrase = PHRASES[phraseIdx.current];
@@ -48,6 +77,8 @@ export default function HeroSection() {
   }, []);
 
   useEffect(() => {
+    if (!animateTyping) return;
+
     let timer;
     const loop = () => {
       const delay = tick();
@@ -55,7 +86,7 @@ export default function HeroSection() {
     };
     timer = setTimeout(loop, 1000);
     return () => clearTimeout(timer);
-  }, [tick]);
+  }, [animateTyping, tick]);
 
   return (
     <section
@@ -70,7 +101,8 @@ export default function HeroSection() {
           fill
           className="object-cover"
           priority
-          quality={90}
+          quality={80}
+          sizes="100vw"
         />
         {/* Cream overlay to blend with site background */}
         <div className="absolute inset-0 bg-gradient-to-b from-cream/30 via-cream/10 to-cream"></div>
@@ -91,9 +123,9 @@ export default function HeroSection() {
         </h1>
 
         {/* Typing Text */}
-        <div className="h-10 sm:h-12 flex items-center justify-center mb-6">
-          <p className="text-lg sm:text-xl typing-cursor font-bold text-vibrant-animate">
-            {text}
+        <div className="h-10 sm:h-12 w-full flex items-center justify-center mb-6">
+          <p className={`w-[min(92vw,34ch)] text-center text-lg sm:text-xl font-bold text-vibrant-animate ${animateTyping ? "typing-cursor" : ""}`}>
+            {text || "\u00A0"}
           </p>
         </div>
 

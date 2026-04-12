@@ -42,7 +42,10 @@
   width: 100%;
   border-radius: var(--card-radius);
   position: relative;
-  background: #FFF9F0;
+  background:
+    radial-gradient(120% 85% at 18% 10%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0) 52%),
+    radial-gradient(90% 80% at 85% 92%, rgba(220, 187, 122, 0.25) 0%, rgba(220, 187, 122, 0) 72%),
+    linear-gradient(160deg, #fff9f0 0%, #f8efde 52%, #f3e3ca 100%);
   border: 1px solid rgba(232, 220, 201, 0.9);
   box-shadow: 0 10px 40px rgba(44, 24, 16, 0.12);
   overflow: hidden;
@@ -71,9 +74,10 @@
 
 .pc-avatar-content .avatar {
   object-fit: cover;
-  object-position: top;
+  object-position: center 15%; /* Focused higher on the face */
   border-radius: var(--card-radius);
-  /* GPU acceleration for image scale if any */
+  transform: scale(1.1); /* Slight zoom to help with the crop */
+  transform-origin: top;
   will-change: transform;
 }
 
@@ -126,6 +130,16 @@
 }
 
 @media (max-width: 768px) {
+  .pc-card-wrapper {
+    touch-action: auto;
+  }
+
   .pc-card { height: 380px; }
   .pc-code-accent { font-size: 20px; }
+
+  /* Remove circular glow/bubble effect on mobile */
+  .pc-behind,
+  .pc-glare {
+    display: none;
+  }
 }

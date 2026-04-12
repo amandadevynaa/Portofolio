@@ -9,11 +9,16 @@ const inter = Inter({
 });
 
 export const metadata = {
-  title: "Amanda Devyana - AI & Machine Learning Enthusiast",
+  title: "Amanda Devyana - Portofolio",
   description:
     "Portfolio Amanda Devyana — Mahasiswa Informatika UDINUS yang fokus pada AI, Machine Learning, dan Data Science.",
+  icons: {
+    icon: "/images/logo.jpg",
+    shortcut: "/images/logo.jpg",
+    apple: "/images/logo.jpg",
+  },
   openGraph: {
-    title: "Amanda Devyana - AI & Machine Learning Enthusiast",
+    title: "Amanda Devyana - Portofolio",
     description:
       "Portfolio Amanda Devyana — Mahasiswa Informatika UDINUS yang fokus pada AI, Machine Learning, dan Data Science.",
     type: "website",

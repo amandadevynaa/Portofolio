@@ -9,6 +9,15 @@ export default function ScrollReveal({ children }) {
     const container = containerRef.current;
     if (!container) return;
 
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isMobile = window.matchMedia("(max-width: 768px), (pointer: coarse)").matches;
+    const elements = container.querySelectorAll(".reveal-up");
+
+    if (!("IntersectionObserver" in window) || prefersReducedMotion || isMobile) {
+      elements.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -21,7 +30,6 @@ export default function ScrollReveal({ children }) {
       { threshold: 0.16, rootMargin: "0px 0px -40px 0px" }
     );
 
-    const elements = container.querySelectorAll(".reveal-up");
     elements.forEach((el) => observer.observe(el));
 
     return () => observer.disconnect();

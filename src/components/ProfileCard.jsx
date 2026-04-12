@@ -1,17 +1,33 @@
 "use client";
-import React, { useRef, useMemo } from 'react';
+import React, { useEffect, useRef, useState } from "react";
 import Image from 'next/image';
 import './ProfileCard.css';
 
 const ProfileCard = ({
-    avatarUrl = '/images/image-26-03-05_01-28-36-673.webp',
+    avatarUrl = '/images/amanda.png',
     className = ''
 }) => {
     const cardRef = useRef(null);
     const wrapRef = useRef(null);
+    const [enableTilt, setEnableTilt] = useState(false);
+
+    useEffect(() => {
+        const media = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1024px)");
+        const syncTiltMode = () => setEnableTilt(media.matches);
+
+        syncTiltMode();
+
+        if (media.addEventListener) {
+            media.addEventListener("change", syncTiltMode);
+            return () => media.removeEventListener("change", syncTiltMode);
+        }
+
+        media.addListener(syncTiltMode);
+        return () => media.removeListener(syncTiltMode);
+    }, []);
 
     const handleMouseMove = (e) => {
-        if (!cardRef.current || !wrapRef.current) return;
+        if (!enableTilt || !cardRef.current || !wrapRef.current) return;
         
         const rect = wrapRef.current.getBoundingClientRect();
         const x = e.clientX - rect.left;
@@ -36,7 +52,7 @@ const ProfileCard = ({
     };
 
     const handleMouseLeave = () => {
-        if (!cardRef.current || !wrapRef.current) return;
+        if (!enableTilt || !cardRef.current || !wrapRef.current) return;
         cardRef.current.style.setProperty('--rotate-x', `0deg`);
         cardRef.current.style.setProperty('--rotate-y', `0deg`);
     };
@@ -45,8 +61,8 @@ const ProfileCard = ({
         <div 
             ref={wrapRef}
             className={`pc-card-wrapper ${className}`.trim()}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
+            onMouseMove={enableTilt ? handleMouseMove : undefined}
+            onMouseLeave={enableTilt ? handleMouseLeave : undefined}
         >
             <div className="pc-behind" />
             <div className="pc-card-shell">
@@ -60,13 +76,12 @@ const ProfileCard = ({
                         <div className="pc-avatar-content">
                             {/* Optimized Next.js Image to prevent Lag */}
                             <Image
-                                className="avatar"
                                 src={avatarUrl}
                                 alt="Amanda Devyana"
                                 width={400}
                                 height={540}
-                                priority
-                                className="object-cover w-full h-full"
+                                sizes="(max-width: 768px) 320px, 400px"
+                                className="avatar object-cover w-full h-full"
                             />
                         </div>
                         <div className="pc-shine" />
