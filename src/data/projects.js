@@ -1,6 +1,6 @@
 export const projects = [
   {
-    title: "Telegram Bot PHYDOBOT",
+    title: "Telegram Movie Recommendation Bot",
     description:
       "A Telegram bot that can respond to messages automatically, store member data, and provide information through bot commands.",
     image: "/images/telegram.webp",

@@ -10,7 +10,7 @@ export default function LearningSection() {
   const toggle = (i) => setOpenIdx((prev) => (prev === i ? -1 : i));
 
   return (
-    <section id="learning" className="py-24 relative overflow-hidden">
+    <section id="learning" className="py-20 sm:py-24 relative overflow-hidden">
       {/* Decorative Background Bokeh */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[800px] h-[500px] bg-rose-100/30 rounded-full blur-[140px] pointer-events-none"></div>
 
@@ -20,20 +20,20 @@ export default function LearningSection() {
           <span className="text-accent text-xs font-semibold tracking-[0.2em] uppercase block mb-2">
             Journey
           </span>
-          <h2 className="text-4xl sm:text-5xl font-bold text-brown-dark mb-3 tracking-tight">
+          <h2 className="text-3xl sm:text-5xl font-bold text-brown-dark mb-3 tracking-tight">
             Learning <span className="text-gradient">Journey</span>
           </h2>
           <div className="section-divider mt-4" />
         </div>
 
         {/* Timeline */}
-        <div className="relative border-l-2 border-cream-deep ml-4">
+        <div className="relative border-l-2 border-cream-deep ml-3 sm:ml-4">
           {learning.map((item, i) => {
             const isOpen = openIdx === i;
             return (
               <div
                 key={item.title}
-                className="journey-item reveal-up mb-8 pl-8 relative"
+                className="journey-item reveal-up mb-8 pl-6 sm:pl-8 relative"
                 style={{ "--reveal-delay": `${i * 100}ms` }}
               >
                 {/* Dot */}

@@ -133,13 +133,13 @@ export default function ContactModal({ open, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-[1000] flex items-center justify-center px-4"
+      className="fixed inset-0 z-[1000] flex items-start sm:items-center justify-center px-3 sm:px-4 py-6 sm:py-8"
       onClick={(e) => e.target === e.currentTarget && onClose()}
       id="contact-modal-overlay"
     >
       <div className="absolute inset-0 bg-brown-dark/40 backdrop-blur-sm" />
 
-      <div className="relative z-10 bg-card-bg border border-cream-deep rounded-2xl max-w-lg w-full max-h-[90vh] overflow-auto p-6 sm:p-8 shadow-2xl animate-[fadeInScale_0.3s_ease]">
+      <div className="relative z-10 bg-card-bg border border-cream-deep rounded-2xl max-w-lg w-full max-h-[92svh] overflow-auto p-4 sm:p-8 shadow-2xl animate-[fadeInScale_0.3s_ease]">
         <div className="flex items-center justify-between mb-6">
           <h3 className="text-xl font-bold text-brown-dark tracking-tight">
             Send <span className="text-gradient">Message</span>

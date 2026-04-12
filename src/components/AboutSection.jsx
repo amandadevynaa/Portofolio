@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import {
   MapPin,
   GraduationCap,
@@ -18,7 +17,7 @@ const STATS = [
 
 export default function AboutSection() {
   return (
-    <section id="about" className="py-24 sm:py-32 relative">
+    <section id="about" className="py-20 sm:py-24 lg:py-32 relative">
       {/* Subtle warm background band */}
       <div className="absolute inset-0 bg-cream-warm/50"></div>
 
@@ -28,7 +27,7 @@ export default function AboutSection() {
           <span className="text-accent text-xs font-semibold tracking-[0.2em] uppercase">
             About Me
           </span>
-          <h2 className="text-4xl sm:text-5xl font-bold text-brown-dark mt-3 tracking-tight">
+          <h2 className="text-3xl sm:text-5xl font-bold text-brown-dark mt-3 tracking-tight">
             Get To Know <span className="text-gradient">Me Better</span>
           </h2>
           <div className="section-divider mt-5" />
@@ -46,7 +45,7 @@ export default function AboutSection() {
             </div>
 
             {/* Stats Cards */}
-            <div className="grid grid-cols-2 gap-3 mt-6 max-w-sm mx-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6 max-w-sm mx-auto">
               {STATS.map(({ icon: Icon, label, desc }) => (
                 <div
                   key={label}
@@ -95,7 +94,7 @@ export default function AboutSection() {
             <div className="pt-4">
               <a
                 href="#contact"
-                className="btn-outline px-7 py-3 rounded-xl font-semibold inline-flex items-center gap-2 text-sm"
+                className="btn-outline w-full sm:w-auto px-7 py-3 rounded-xl font-semibold inline-flex items-center justify-center gap-2 text-sm"
                 id="about-connect-btn"
               >
                 Let&apos;s Connect

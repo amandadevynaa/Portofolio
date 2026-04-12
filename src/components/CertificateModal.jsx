@@ -59,7 +59,7 @@ export default function CertificateModal({ open, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-[1000] flex items-center justify-center px-4"
+      className="fixed inset-0 z-[1000] flex items-start sm:items-center justify-center px-3 sm:px-4 py-6 sm:py-8"
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           if (detail) setDetail(null);
@@ -71,7 +71,7 @@ export default function CertificateModal({ open, onClose }) {
       <div className="absolute inset-0 bg-brown-dark/40 backdrop-blur-sm" />
 
       {detail ? (
-        <div className="relative z-10 bg-card-bg border border-cream-deep rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-auto p-0 shadow-2xl animate-[fadeInScale_0.3s_ease]">
+        <div className="relative z-10 bg-card-bg border border-cream-deep rounded-2xl max-w-2xl w-full max-h-[92svh] overflow-auto p-0 shadow-2xl animate-[fadeInScale_0.3s_ease]">
           <button
             onClick={() => setDetail(null)}
             className="absolute top-4 right-4 text-brown-soft/50 hover:text-brown-dark z-10 bg-cream-warm hover:bg-cream-deep rounded-lg p-1.5 transition-all"
@@ -87,7 +87,7 @@ export default function CertificateModal({ open, onClose }) {
               className="object-contain rounded-t-2xl"
             />
           </div>
-          <div className="p-6">
+          <div className="p-4 sm:p-6">
             <h3 className="text-lg font-bold text-brown-dark mb-1">{detail.title}</h3>
             <p className="text-accent text-sm mb-2">{detail.issuer} · {detail.year}</p>
             {detail.description && (
@@ -96,7 +96,7 @@ export default function CertificateModal({ open, onClose }) {
           </div>
         </div>
       ) : (
-        <div className="relative z-10 bg-card-bg border border-cream-deep rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-auto p-6 sm:p-8 shadow-2xl animate-[fadeInScale_0.3s_ease]">
+        <div className="relative z-10 bg-card-bg border border-cream-deep rounded-2xl max-w-4xl w-full max-h-[92svh] overflow-auto p-4 sm:p-8 shadow-2xl animate-[fadeInScale_0.3s_ease]">
           <div className="flex items-center justify-between mb-6">
             <h3 className="text-xl font-bold text-brown-dark tracking-tight">
               My <span className="text-gradient">Certificates</span>

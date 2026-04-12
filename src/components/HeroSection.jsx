@@ -24,9 +24,7 @@ export default function HeroSection() {
   const deleting = useRef(false);
 
   useEffect(() => {
-    const media = window.matchMedia(
-      "(max-width: 768px), (pointer: coarse), (prefers-reduced-motion: reduce)"
-    );
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const syncTypingMode = () => {
       const shouldAnimate = !media.matches;
@@ -91,7 +89,7 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative min-h-[100svh] flex items-center justify-center overflow-hidden"
     >
       {/* Anime Background */}
       <div className="absolute inset-0">
@@ -111,14 +109,14 @@ export default function HeroSection() {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 text-center pt-20 pb-24">
+      <div className="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 text-center pt-24 pb-20 sm:pt-24 sm:pb-24">
         {/* Greeting */}
         <p className="text-lg sm:text-xl text-brown-soft font-normal mb-3">
           Hello, I&apos;m
         </p>
 
         {/* Name */}
-        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-brown-dark leading-[1.05] tracking-tight mb-4">
+        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold text-brown-dark leading-[1.05] tracking-tight mb-4">
           Amanda <span className="text-gradient">Devyana</span>
         </h1>
 
@@ -136,10 +134,10 @@ export default function HeroSection() {
         </p>
 
         {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row gap-3 justify-center mb-8">
+        <div className="flex flex-col sm:flex-row gap-3 justify-center mb-8 sm:mb-10">
           <a
             href="#projects"
-            className="btn-primary px-8 py-3.5 rounded-xl font-semibold inline-flex items-center justify-center gap-2 group text-sm"
+            className="btn-primary w-full sm:w-auto px-8 py-3.5 rounded-xl font-semibold inline-flex items-center justify-center gap-2 group text-sm"
             id="hero-cta-projects"
           >
             View My Work
@@ -147,7 +145,7 @@ export default function HeroSection() {
           </a>
           <a
             href="#about"
-            className="btn-outline px-8 py-3.5 rounded-xl font-semibold inline-flex items-center justify-center gap-2 text-sm"
+            className="btn-outline w-full sm:w-auto px-8 py-3.5 rounded-xl font-semibold inline-flex items-center justify-center gap-2 text-sm"
             id="hero-cta-about"
           >
             About Me
@@ -155,7 +153,7 @@ export default function HeroSection() {
         </div>
 
         {/* Social Links */}
-        <div className="flex gap-3 justify-center">
+        <div className="flex gap-3 justify-center flex-wrap">
           {[
             { icon: GithubLogo, href: "https://github.com/amandadevynaa", label: "GitHub" },
             { icon: LinkedinLogo, href: "https://www.linkedin.com/in/amanda-devyana-73258938a", label: "LinkedIn" },

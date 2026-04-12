@@ -4,7 +4,7 @@ import { socialLinks as social } from "@/data/social";
 
 export default function ContactSection({ onOpenContact }) {
   return (
-    <section id="contact" className="py-24 relative overflow-hidden">
+    <section id="contact" className="py-20 sm:py-24 relative overflow-hidden">
       {/* Warm background */}
       <div className="absolute inset-0 bg-cream-warm/50"></div>
 
@@ -18,7 +18,7 @@ export default function ContactSection({ onOpenContact }) {
           <span className="text-accent text-xs font-semibold tracking-[0.2em] uppercase block mb-2">
             Contact
           </span>
-          <h2 className="text-4xl sm:text-5xl font-bold text-brown-dark mb-3 tracking-tight">
+          <h2 className="text-3xl sm:text-5xl font-bold text-brown-dark mb-3 tracking-tight">
             Let&apos;s <span className="text-gradient">Connect</span>
           </h2>
           <div className="section-divider mt-4 mb-6" />
@@ -34,7 +34,7 @@ export default function ContactSection({ onOpenContact }) {
 
         <button
           onClick={onOpenContact}
-          className="btn-primary px-10 py-3.5 rounded-xl font-bold text-base reveal-up"
+          className="btn-primary w-full sm:w-auto px-10 py-3.5 rounded-xl font-bold text-base reveal-up"
           style={{ "--reveal-delay": "160ms" }}
           id="contact-cta"
         >
@@ -43,7 +43,7 @@ export default function ContactSection({ onOpenContact }) {
 
         {/* Social links */}
         <div
-          className="flex justify-center gap-3 mt-10 reveal-up"
+          className="flex justify-center gap-3 mt-10 reveal-up flex-wrap"
           style={{ "--reveal-delay": "240ms" }}
         >
           {social.map(({ label, href, Icon }) => (

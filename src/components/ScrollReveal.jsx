@@ -10,10 +10,9 @@ export default function ScrollReveal({ children }) {
     if (!container) return;
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isMobile = window.matchMedia("(max-width: 768px), (pointer: coarse)").matches;
     const elements = container.querySelectorAll(".reveal-up");
 
-    if (!("IntersectionObserver" in window) || prefersReducedMotion || isMobile) {
+    if (!("IntersectionObserver" in window) || prefersReducedMotion) {
       elements.forEach((el) => el.classList.add("is-visible"));
       return;
     }

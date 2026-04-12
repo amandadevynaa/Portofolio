@@ -13,7 +13,7 @@ export default function ProjectsSection({ onOpenCertificates }) {
   const [tab, setTab] = useState("projects");
 
   return (
-    <section id="projects" className="py-24 relative overflow-hidden">
+    <section id="projects" className="py-20 sm:py-24 relative overflow-hidden">
       {/* Subtle warm background band */}
       <div className="absolute inset-0 bg-cream-warm/50"></div>
 
@@ -27,17 +27,17 @@ export default function ProjectsSection({ onOpenCertificates }) {
           <span className="text-accent text-xs font-semibold tracking-[0.2em] uppercase block mb-2">
             Portfolio
           </span>
-          <h2 className="text-4xl sm:text-5xl font-bold text-brown-dark mb-3 tracking-tight">
+          <h2 className="text-3xl sm:text-5xl font-bold text-brown-dark mb-3 tracking-tight">
             My <span className="text-gradient">Projects</span>
           </h2>
           <div className="section-divider mt-4 mb-8" />
         </div>
 
         {/* Tabs */}
-        <div className="flex justify-center gap-2 mb-10 reveal-up" style={{ "--reveal-delay": "60ms" }}>
+        <div className="flex flex-wrap justify-center gap-2 mb-10 reveal-up" style={{ "--reveal-delay": "60ms" }}>
           <button
             onClick={() => setTab("projects")}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 ${
+            className={`w-full sm:w-auto justify-center flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 ${
               tab === "projects"
                 ? "bg-accent text-white shadow-md shadow-accent/20"
                 : "bg-card-bg text-brown-soft border border-cream-deep hover:border-accent/30 hover:text-brown-dark"
@@ -51,7 +51,7 @@ export default function ProjectsSection({ onOpenCertificates }) {
               setTab("certificates");
               onOpenCertificates?.();
             }}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 ${
+            className={`w-full sm:w-auto justify-center flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 ${
               tab === "certificates"
                 ? "bg-accent text-white shadow-md shadow-accent/20"
                 : "bg-card-bg text-brown-soft border border-cream-deep hover:border-accent/30 hover:text-brown-dark"

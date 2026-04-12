@@ -50,7 +50,7 @@ export default function Navbar({ onContactClick }) {
           </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden lg:flex items-center gap-1">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
@@ -73,7 +73,7 @@ export default function Navbar({ onContactClick }) {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden w-10 h-10 rounded-lg bg-cream-warm border border-cream-deep flex items-center justify-center text-brown-soft hover:text-brown-dark hover:bg-cream-deep transition-all"
+            className="lg:hidden w-10 h-10 rounded-lg bg-cream-warm border border-cream-deep flex items-center justify-center text-brown-soft hover:text-brown-dark hover:bg-cream-deep transition-all"
             aria-label="Toggle menu"
             id="nav-mobile-toggle"
           >
@@ -84,7 +84,7 @@ export default function Navbar({ onContactClick }) {
 
       {/* Mobile Menu */}
       <div
-        className={`md:hidden overflow-hidden transition-all duration-300 ${
+        className={`lg:hidden overflow-hidden transition-all duration-300 ${
           menuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
         }`}
       >
