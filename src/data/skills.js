@@ -2,7 +2,7 @@ import {
   FilePy, Brain, ChartScatter, Table, MathOperations, TextT,
   FileHtml, FileJs, Wind, FrameCorners,
   Database, Plugs, TelegramLogo, Lightning,
-  GitBranch, GithubLogo, TerminalWindow, CodeBlock, Triangle,
+  GitBranch, GithubLogo, TerminalWindow, CodeBlock, Triangle, LinuxLogo
 } from "@phosphor-icons/react/dist/ssr";
 
 export const skillCategories = [
@@ -51,6 +51,7 @@ export const skillCategories = [
       { label: "VS CODE", Icon: TerminalWindow },
       { label: "JUPYTER", Icon: CodeBlock },
       { label: "VERCEL", Icon: Triangle },
+      { label: "LINUX", Icon: LinuxLogo },
     ],
   },
 ];
