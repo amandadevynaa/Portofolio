@@ -36,11 +36,12 @@ export default function Navbar({ onContactClick }) {
           <a href="#home" className="flex items-center gap-2.5 group" id="nav-logo">
             <div className="relative w-10 h-10 rounded-full overflow-hidden shadow-sm border border-cream-deep/60 bg-cream">
               <Image 
-                src="/images/logo.png" 
+                src="/images/logo.jpg" 
                 alt="Logo" 
                 fill 
                 className="object-cover"
                 sizes="40px"
+                priority
               />
             </div>
             <span className="text-brown-dark font-semibold text-base hidden sm:block tracking-tight">

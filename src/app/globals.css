@@ -257,6 +257,19 @@ body.is-loading {
   animation: ping 1.2s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
+/* ── Cat Walk Animation ── */
+@keyframes catWalk {
+  0%, 100% { transform: translateY(0) rotate(0deg) scaleX(-1); }
+  25% { transform: translateY(-3px) rotate(5deg) scaleX(-1); }
+  75% { transform: translateY(-3px) rotate(-5deg) scaleX(-1); }
+}
+
+.animate-cat-walk {
+  animation: catWalk 0.4s ease-in-out infinite;
+  display: inline-block;
+  transform-origin: bottom center;
+}
+
 /* ── Responsive ── */
 @media (max-width: 768px) {
   main {
