@@ -45,7 +45,6 @@ export default function CertificateModal({ open, onClose }) {
     };
   }, [open, handleKeyDown]);
 
-  // Reset state when opened
   useEffect(() => {
     if (open) {
       setPage(0);
@@ -64,98 +63,99 @@ export default function CertificateModal({ open, onClose }) {
           else onClose();
         }
       }}
+      id="certificate-modal-overlay"
     >
-      {/* Backdrop */}
-      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" />
+      <div className="absolute inset-0 bg-brown-dark/40 backdrop-blur-sm" />
 
-      {/* Detail view */}
       {detail ? (
-        <div className="relative z-10 bg-card-bg border border-white/10 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-auto p-0 animate-[fadeIn_0.3s_ease]">
+        <div className="relative z-10 bg-card-bg border border-cream-deep rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-auto p-0 shadow-2xl animate-[fadeInScale_0.3s_ease]">
           <button
             onClick={() => setDetail(null)}
-            className="absolute top-4 right-4 text-gray-400 hover:text-white z-10 bg-black/50 rounded-full p-1"
+            className="absolute top-4 right-4 text-brown-soft/50 hover:text-brown-dark z-10 bg-cream-warm hover:bg-cream-deep rounded-lg p-1.5 transition-all"
+            id="cert-detail-close"
           >
-            <X size={24} weight="bold" />
+            <X size={20} weight="bold" />
           </button>
-          <div className="relative w-full aspect-[4/3]">
+          <div className="relative w-full aspect-[4/3] bg-cream-warm">
             <Image
               src={detail.file}
               alt={detail.title}
               fill
-              className="object-contain rounded-t-2xl bg-black"
+              className="object-contain rounded-t-2xl"
             />
           </div>
           <div className="p-6">
-            <h3 className="text-xl font-bold text-white mb-1">{detail.title}</h3>
-            <p className="text-neon-pink text-sm mb-2">{detail.issuer} · {detail.year}</p>
+            <h3 className="text-lg font-bold text-brown-dark mb-1">{detail.title}</h3>
+            <p className="text-accent text-sm mb-2">{detail.issuer} · {detail.year}</p>
             {detail.description && (
-              <p className="text-gray-400 text-sm leading-relaxed">{detail.description}</p>
+              <p className="text-brown-soft text-sm leading-relaxed">{detail.description}</p>
             )}
           </div>
         </div>
       ) : (
-        /* Gallery view */
-        <div className="relative z-10 bg-card-bg border border-white/10 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-auto p-6 sm:p-8 animate-[fadeIn_0.3s_ease]">
+        <div className="relative z-10 bg-card-bg border border-cream-deep rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-auto p-6 sm:p-8 shadow-2xl animate-[fadeInScale_0.3s_ease]">
           <div className="flex items-center justify-between mb-6">
-            <h3 className="text-2xl font-bold text-white">
+            <h3 className="text-xl font-bold text-brown-dark tracking-tight">
               My <span className="text-gradient">Certificates</span>
             </h3>
             <button
               onClick={onClose}
-              className="text-gray-400 hover:text-white bg-white/5 rounded-full p-2"
+              className="text-brown-soft/50 hover:text-brown-dark bg-cream-warm hover:bg-cream-deep rounded-lg p-2 transition-all"
+              id="cert-modal-close"
             >
-              <X size={20} weight="bold" />
+              <X size={18} weight="bold" />
             </button>
           </div>
 
-          {/* Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
             {slice.map((cert) => (
               <div
                 key={cert.title}
                 onClick={() => setDetail(cert)}
-                className="cert-card group cursor-pointer bg-white/[0.03] border border-white/10 rounded-xl overflow-hidden hover:border-neon-pink/40 transition-all duration-300"
+                className="cert-card group cursor-pointer"
+                id={`cert-card-${cert.title.replace(/\s+/g, '-').toLowerCase()}`}
               >
-                <div className="relative h-36 overflow-hidden">
+                <div className="relative h-36 overflow-hidden bg-cream-warm">
                   <Image
                     src={cert.file}
                     alt={cert.title}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <MagnifyingGlassPlus size={28} className="text-white" weight="bold" />
+                  <div className="absolute inset-0 bg-brown-dark/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <MagnifyingGlassPlus size={24} className="text-white" weight="bold" />
                   </div>
                 </div>
                 <div className="p-3">
-                  <h4 className="text-sm font-semibold text-white truncate group-hover:text-neon-pink transition-colors">
+                  <h4 className="text-sm font-semibold text-brown-dark truncate group-hover:text-accent transition-colors">
                     {cert.title}
                   </h4>
-                  <p className="text-gray-500 text-xs">{cert.issuer} · {cert.year}</p>
+                  <p className="text-brown-soft/60 text-xs">{cert.issuer} · {cert.year}</p>
                 </div>
               </div>
             ))}
           </div>
 
-          {/* Pagination */}
           {totalPages > 1 && (
             <div className="flex items-center justify-center gap-4">
               <button
                 onClick={prevPage}
                 disabled={page === 0}
-                className="cert-nav-btn p-2 rounded-full border border-white/10 text-gray-400 hover:text-white hover:border-neon-pink/40 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                className="p-2 rounded-lg border border-cream-deep text-brown-soft hover:text-brown-dark hover:border-accent/30 hover:bg-cream-warm disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                id="cert-page-prev"
               >
-                <CaretLeft size={20} weight="bold" />
+                <CaretLeft size={18} weight="bold" />
               </button>
-              <span className="text-gray-400 text-sm">
+              <span className="text-brown-soft text-sm font-medium">
                 {page + 1} / {totalPages}
               </span>
               <button
                 onClick={nextPage}
                 disabled={page === totalPages - 1}
-                className="cert-nav-btn p-2 rounded-full border border-white/10 text-gray-400 hover:text-white hover:border-neon-pink/40 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                className="p-2 rounded-lg border border-cream-deep text-brown-soft hover:text-brown-dark hover:border-accent/30 hover:bg-cream-warm disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                id="cert-page-next"
               >
-                <CaretRight size={20} weight="bold" />
+                <CaretRight size={18} weight="bold" />
               </button>
             </div>
           )}

@@ -4,35 +4,46 @@ import { socialLinks as social } from "@/data/social";
 
 export default function ContactSection({ onOpenContact }) {
   return (
-    <section id="contact" className="py-24 relative">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <section id="contact" className="py-24 relative overflow-hidden">
+      {/* Warm background */}
+      <div className="absolute inset-0 bg-cream-warm/50"></div>
+
+      {/* Decorative Background Bokeh */}
+      <div className="absolute top-0 right-0 w-64 h-64 bg-accent/15 rounded-full blur-[80px] pointer-events-none"></div>
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-rose-200/30 rounded-full blur-[100px] pointer-events-none"></div>
+
+      <div className="max-w-2xl mx-auto px-5 sm:px-8 text-center relative z-10">
         {/* Header */}
         <div className="reveal-up">
-          <span className="text-neon-pink text-sm font-semibold tracking-widest uppercase block mb-2">
+          <span className="text-accent text-xs font-semibold tracking-[0.2em] uppercase block mb-2">
             Contact
           </span>
-          <h2 className="text-4xl sm:text-5xl font-bold text-white mb-3">
+          <h2 className="text-4xl sm:text-5xl font-bold text-brown-dark mb-3 tracking-tight">
             Let&apos;s <span className="text-gradient">Connect</span>
           </h2>
-          <div className="h-1 w-20 bg-neon-pink rounded-full mx-auto mb-6" />
+          <div className="section-divider mt-4 mb-6" />
         </div>
 
-        <p className="text-gray-400 text-lg mb-8 reveal-up leading-relaxed" style={{ "--reveal-delay": "80ms" }}>
+        <p
+          className="text-brown-soft text-base mb-8 reveal-up leading-relaxed"
+          style={{ "--reveal-delay": "80ms" }}
+        >
           Saya terbuka untuk kolaborasi, diskusi proyek, atau sekadar bertukar
           pikiran tentang AI & teknologi. Jangan ragu untuk menghubungi saya!
         </p>
 
         <button
           onClick={onOpenContact}
-          className="btn-neon text-white px-10 py-3.5 rounded-full font-bold text-lg reveal-up"
+          className="btn-primary px-10 py-3.5 rounded-xl font-bold text-base reveal-up"
           style={{ "--reveal-delay": "160ms" }}
+          id="contact-cta"
         >
           Say Hello 👋
         </button>
 
         {/* Social links */}
         <div
-          className="flex justify-center gap-4 mt-10 reveal-up"
+          className="flex justify-center gap-3 mt-10 reveal-up"
           style={{ "--reveal-delay": "240ms" }}
         >
           {social.map(({ label, href, Icon }) => (
@@ -41,8 +52,9 @@ export default function ContactSection({ onOpenContact }) {
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-white/5 border border-white/10 hover:border-neon-pink/40 hover:bg-neon-pink/10 text-gray-400 hover:text-neon-pink w-12 h-12 rounded-full flex items-center justify-center text-xl transition-all duration-300"
+              className="bg-card-bg border border-cream-deep hover:border-accent/40 hover:bg-accent/5 text-brown-soft hover:text-accent w-11 h-11 rounded-lg flex items-center justify-center text-lg transition-all duration-300"
               aria-label={label}
+              id={`contact-social-${label.toLowerCase()}`}
             >
               <Icon weight="bold" />
             </a>

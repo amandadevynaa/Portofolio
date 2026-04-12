@@ -4,17 +4,44 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { X, PaperPlaneTilt, CircleNotch } from "@phosphor-icons/react";
 
 const STATUS_STYLES = {
-  sending: "text-cyan-400",
-  success: "text-green-400",
-  error: "text-rose-400",
+  sending: "text-accent",
+  success: "text-green-600",
+  error: "text-rose-600",
 };
 
 const CONTACT_TARGET_EMAIL = "amandadevyana16@gmail.com";
 
 export default function ContactModal({ open, onClose }) {
   const formRef = useRef(null);
-  const [status, setStatus] = useState(null); // null | 'sending' | 'success' | 'error'
+  const [status, setStatus] = useState(null);
   const [statusMsg, setStatusMsg] = useState("");
+
+  const handleMailto = (e) => {
+    e.preventDefault();
+    const form = formRef.current;
+    if (!form) return;
+    
+    const data = Object.fromEntries(new FormData(form));
+
+    // Validasi Isian
+    if (!data.name?.trim() || !data.email?.trim() || !data.message?.trim()) {
+      setStatus("error");
+      setStatusMsg("Tolong isi Nama, Email, dan Pesan terlebih dahulu.");
+      return;
+    }
+    
+    setStatus(null);
+    setStatusMsg("");
+
+    const subject = encodeURIComponent("Pesan dari Portofolio Amanda Devyana");
+    const bodyText = `Halo perkenalkan saya ${data.name.trim()},\n\nPesan:\n${data.message.trim()}`;
+    
+    // Gunakan URL Web Compose dari Gmail langsung! 
+    // Ini menyelesaikan masalah tab "about:blank" dan bekerja sempurna meskipun pengunjung tidak punya aplikasi email.
+    const gmailLink = `https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT_TARGET_EMAIL}&su=${subject}&body=${encodeURIComponent(bodyText)}`;
+    
+    window.open(gmailLink, "_blank");
+  };
 
   const handleKeyDown = useCallback(
     (e) => {
@@ -68,37 +95,37 @@ export default function ContactModal({ open, onClose }) {
     setStatusMsg("Sending your message…");
 
     try {
-      const res = await fetch("/api/contact", {
+      // Payload untuk EmailJS REST API
+      const emailParams = {
+        service_id: "service_3egwfx8",
+        template_id: "template_nfof83r", 
+        user_id: "ZIjuhS_BDKRqWT146", // Perbaikan huruf besar "I"
+        template_params: {
+          from_name: data.name.trim(),      // WAJIB ADA di template
+          from_email: data.email.trim(),    // WAJIB ADA di template
+          message: data.message.trim(),
+        }
+      };
+
+      const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: data.name.trim(),
-          email: data.email.trim(),
-          subject: data.subject?.trim() || "Kolaborasi dari Portfolio",
-          message: data.message.trim(),
-        }),
+        body: JSON.stringify(emailParams),
       });
 
-      const body = await res.json().catch(() => ({}));
-
       if (!res.ok) {
-        throw new Error(body.error || "Failed to send message");
-      }
-
-      if (body.fallback && body.mailtoUrl) {
-        window.location.href = body.mailtoUrl;
+        const errorText = await res.text();
+        throw new Error(`Error: ${errorText || "Periksa kembali Token/ID EmailJS kamu."}`);
       }
 
       setStatus("success");
-      setStatusMsg(
-        body.message || `Message sent successfully to ${body.targetEmail || CONTACT_TARGET_EMAIL}!`
-      );
+      setStatusMsg("Pesan berhasil dikirim via EmailJS!");
       form.reset();
 
-      setTimeout(() => onClose(), 1400);
+      setTimeout(() => onClose(), 2000);
     } catch (err) {
       setStatus("error");
-      setStatusMsg(err.message || "Something went wrong. Try again later.");
+      setStatusMsg(err.message);
     }
   };
 
@@ -108,111 +135,111 @@ export default function ContactModal({ open, onClose }) {
     <div
       className="fixed inset-0 z-[1000] flex items-center justify-center px-4"
       onClick={(e) => e.target === e.currentTarget && onClose()}
+      id="contact-modal-overlay"
     >
-      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" />
+      <div className="absolute inset-0 bg-brown-dark/40 backdrop-blur-sm" />
 
-      <div className="relative z-10 bg-card-bg border border-white/10 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-auto p-6 sm:p-8 animate-[fadeIn_0.3s_ease]">
+      <div className="relative z-10 bg-card-bg border border-cream-deep rounded-2xl max-w-lg w-full max-h-[90vh] overflow-auto p-6 sm:p-8 shadow-2xl animate-[fadeInScale_0.3s_ease]">
         <div className="flex items-center justify-between mb-6">
-          <h3 className="text-2xl font-bold text-white">
+          <h3 className="text-xl font-bold text-brown-dark tracking-tight">
             Send <span className="text-gradient">Message</span>
           </h3>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-white bg-white/5 rounded-full p-2"
+            className="text-brown-soft/50 hover:text-brown-dark bg-cream-warm hover:bg-cream-deep rounded-lg p-2 transition-all"
+            id="contact-modal-close"
           >
-            <X size={20} weight="bold" />
+            <X size={18} weight="bold" />
           </button>
         </div>
 
         <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
-          <p className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white/70">
-            Pesan akan dikirim ke <span className="font-semibold text-neon-pink">{CONTACT_TARGET_EMAIL}</span>
+          <p className="rounded-xl border border-cream-deep bg-cream-warm px-4 py-3 text-sm text-brown-soft">
+            Pesan akan dikirim ke <span className="font-semibold text-accent">{CONTACT_TARGET_EMAIL}</span>
           </p>
 
           {/* Honeypot */}
-          <input
-            type="text"
-            name="_gotcha"
-            className="hidden"
-            tabIndex={-1}
-            autoComplete="off"
-          />
+          <input type="text" name="_gotcha" className="hidden" tabIndex={-1} autoComplete="off" />
 
           <div>
-            <label htmlFor="contact-name" className="text-gray-300 text-sm mb-1 block">
-              Name <span className="text-neon-pink">*</span>
+            <label htmlFor="contact-name" className="text-brown-dark text-sm mb-1.5 block font-medium">
+              Name <span className="text-accent">*</span>
             </label>
             <input
               id="contact-name"
               name="name"
               type="text"
               required
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-500 focus:border-neon-pink focus:outline-none transition-colors"
+              className="w-full bg-cream-warm border border-cream-deep rounded-xl px-4 py-3 text-brown-dark placeholder:text-brown-soft/40 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15 transition-all"
               placeholder="Your name"
             />
           </div>
 
           <div>
-            <label htmlFor="contact-email" className="text-gray-300 text-sm mb-1 block">
-              Email <span className="text-neon-pink">*</span>
+            <label htmlFor="contact-email" className="text-brown-dark text-sm mb-1.5 block font-medium">
+              Email <span className="text-accent">*</span>
             </label>
             <input
               id="contact-email"
               name="email"
               type="email"
               required
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-500 focus:border-neon-pink focus:outline-none transition-colors"
+              className="w-full bg-cream-warm border border-cream-deep rounded-xl px-4 py-3 text-brown-dark placeholder:text-brown-soft/40 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15 transition-all"
               placeholder="you@example.com"
             />
           </div>
 
-          <div>
-            <label htmlFor="contact-subject" className="text-gray-300 text-sm mb-1 block">
-              Subject
-            </label>
-            <input
-              id="contact-subject"
-              name="subject"
-              type="text"
-              defaultValue="Kolaborasi dari Portfolio"
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-500 focus:border-neon-pink focus:outline-none transition-colors"
-            />
-          </div>
+
 
           <div>
-            <label htmlFor="contact-message" className="text-gray-300 text-sm mb-1 block">
-              Message <span className="text-neon-pink">*</span>
+            <label htmlFor="contact-message" className="text-brown-dark text-sm mb-1.5 block font-medium">
+              Message <span className="text-accent">*</span>
             </label>
             <textarea
               id="contact-message"
               name="message"
               required
               rows={4}
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-500 focus:border-neon-pink focus:outline-none transition-colors resize-none"
+              className="w-full bg-cream-warm border border-cream-deep rounded-xl px-4 py-3 text-brown-dark placeholder:text-brown-soft/40 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15 transition-all resize-none"
               placeholder="Tell me about your project…"
             />
           </div>
 
           {/* Status */}
           {status && (
-            <p className={`text-sm ${STATUS_STYLES[status]}`}>{statusMsg}</p>
+            <p className={`text-sm text-center ${STATUS_STYLES[status]}`}>{statusMsg}</p>
           )}
 
-          <button
-            type="submit"
-            disabled={status === "sending"}
-            className="btn-neon w-full text-white py-3 rounded-full font-semibold flex items-center justify-center gap-2 disabled:opacity-60"
-          >
-            {status === "sending" ? (
-              <>
-                <CircleNotch size={20} className="animate-spin" /> Sending…
-              </>
-            ) : (
-              <>
-                Send Message <PaperPlaneTilt weight="bold" />
-              </>
-            )}
-          </button>
+          <div className="flex flex-col sm:flex-row gap-3 pt-2">
+            {/* Tombol Kirim EmailJS */}
+            <button
+              type="submit"
+              disabled={status === "sending"}
+              className="btn-primary flex-1 py-3.5 rounded-xl font-semibold flex items-center justify-center gap-2 disabled:opacity-60 text-sm shadow-sm hover:shadow-md transition-all"
+              id="contact-modal-submit"
+            >
+              {status === "sending" ? (
+                <>
+                  <CircleNotch size={18} className="animate-spin" /> Mengirim...
+                </>
+              ) : (
+                <>
+                  Kirim via Form <PaperPlaneTilt weight="fill" size={16} />
+                </>
+              )}
+            </button>
+
+            {/* Tombol Kirim Mailto */}
+            <button
+              type="button"
+              onClick={handleMailto}
+              disabled={status === "sending"}
+              className="bg-transparent border-2 border-brown-dark/10 hover:border-accent hover:bg-cream-warm text-brown-dark flex-1 py-3.5 rounded-xl font-semibold flex items-center justify-center gap-2 transition-all text-sm"
+              id="contact-modal-mailto"
+            >
+              Kirim via Email Murni <PaperPlaneTilt size={16} />
+            </button>
+          </div>
         </form>
       </div>
     </div>

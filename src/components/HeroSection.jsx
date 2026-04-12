@@ -60,125 +60,90 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center relative overflow-hidden pt-20 pb-16"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Left Content */}
-          <div className="space-y-8 text-center lg:text-left">
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-neon-pink/10 border border-neon-pink/30 backdrop-blur-sm">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-neon-pink opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-neon-pink"></span>
-              </span>
-              <span className="text-sm text-gray-300">Available for opportunities</span>
-            </div>
+      {/* Anime Background */}
+      <div className="absolute inset-0">
+        <Image
+          src="/images/hero-bg.png"
+          alt=""
+          fill
+          className="object-cover"
+          priority
+          quality={90}
+        />
+        {/* Cream overlay to blend with site background */}
+        <div className="absolute inset-0 bg-gradient-to-b from-cream/30 via-cream/10 to-cream"></div>
+        {/* Extra bottom fade */}
+        <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-cream to-transparent"></div>
+      </div>
 
-            {/* Main Heading */}
-            <div className="space-y-4">
-              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-tight">
-                Hi, I&apos;m <br />
-                <span className="text-gradient">Amanda Devyana</span>
-              </h1>
-              <div className="h-12 sm:h-14">
-                <p className="text-xl sm:text-2xl text-gray-400 typing-cursor">
-                  {text}
-                </p>
-              </div>
-            </div>
+      {/* Content */}
+      <div className="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 text-center pt-20 pb-24">
+        {/* Greeting */}
+        <p className="text-lg sm:text-xl text-brown-soft font-medium mb-3">
+          Hello, I&apos;m
+        </p>
 
-            {/* Description */}
-            <p className="text-lg text-gray-400 leading-relaxed max-w-xl mx-auto lg:mx-0">
-              Mahasiswa Informatika UDINUS yang passionate di bidang AI, Machine Learning, 
-              dan Data Science. Fokus mengembangkan solusi berbasis AI yang impactful.
-            </p>
+        {/* Name */}
+        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-brown-dark leading-[1.05] tracking-tight mb-4">
+          Amanda <span className="text-gradient">Devyana</span>
+        </h1>
 
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <a
-                href="#projects"
-                className="btn-neon text-white px-8 py-4 rounded-full font-semibold inline-flex items-center justify-center gap-2 group"
-              >
-                View My Work
-                <ArrowRight weight="bold" className="group-hover:translate-x-1 transition-transform" />
-              </a>
-              <a
-                href="#contact"
-                className="btn-outline-neon px-8 py-4 rounded-full font-semibold inline-flex items-center justify-center gap-2"
-              >
-                Get In Touch
-              </a>
-            </div>
+        {/* Typing Text */}
+        <div className="h-10 sm:h-12 flex items-center justify-center mb-6">
+          <p className="text-lg sm:text-xl text-accent typing-cursor font-semibold">
+            {text}
+          </p>
+        </div>
 
-            {/* Social Links */}
-            <div className="flex gap-4 justify-center lg:justify-start pt-4">
-              <a
-                href="https://github.com/amandadevyana"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-neon-pink hover:border-neon-pink/50 transition-all"
-              >
-                <GithubLogo size={24} weight="fill" />
-              </a>
-              <a
-                href="https://linkedin.com/in/amandadevyana"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-neon-pink hover:border-neon-pink/50 transition-all"
-              >
-                <LinkedinLogo size={24} weight="fill" />
-              </a>
-              <a
-                href="https://instagram.com/amandadevyana"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-neon-pink hover:border-neon-pink/50 transition-all"
-              >
-                <InstagramLogo size={24} weight="fill" />
-              </a>
-            </div>
-          </div>
+        {/* Description */}
+        <p className="text-base sm:text-lg text-brown-soft leading-relaxed max-w-xl mx-auto mb-10">
+          Mahasiswa Informatika UDINUS yang passionate di bidang AI, Machine Learning,
+          dan Data Science. Membangun solusi berbasis AI yang impactful.
+        </p>
 
-          {/* Right Image */}
-          <div className="relative flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-md lg:max-w-lg">
-              {/* Gradient Background */}
-              <div className="absolute inset-0 bg-gradient-to-br from-neon-pink/20 to-cyan-500/20 rounded-full blur-3xl opacity-50"></div>
-              
-              {/* Image Container */}
-              <div className="relative aspect-square rounded-full overflow-hidden border-4 border-white/10 shadow-2xl">
-                <div className="absolute inset-0 bg-gradient-to-br from-neon-pink/10 to-transparent"></div>
-                <Image
-                  src="/images/whatsapp-image-2026-03-05-at-02.31.21.webp"
-                  alt="Amanda Devyana"
-                  fill
-                  className="object-cover"
-                  priority
-                />
-              </div>
+        {/* CTA Buttons */}
+        <div className="flex flex-col sm:flex-row gap-3 justify-center mb-8">
+          <a
+            href="#projects"
+            className="btn-primary px-8 py-3.5 rounded-xl font-semibold inline-flex items-center justify-center gap-2 group text-sm"
+            id="hero-cta-projects"
+          >
+            View My Work
+            <ArrowRight weight="bold" size={16} className="group-hover:translate-x-0.5 transition-transform" />
+          </a>
+          <a
+            href="#about"
+            className="btn-outline px-8 py-3.5 rounded-xl font-semibold inline-flex items-center justify-center gap-2 text-sm"
+            id="hero-cta-about"
+          >
+            About Me
+          </a>
+        </div>
 
-              {/* Floating Elements */}
-              <div className="absolute -top-4 -right-4 w-20 h-20 rounded-2xl bg-gradient-to-br from-neon-pink to-neon-dark flex items-center justify-center shadow-lg animate-float">
-                <span className="text-2xl">🤖</span>
-              </div>
-              <div className="absolute -bottom-4 -left-4 w-20 h-20 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg animate-float" style={{ animationDelay: "1s" }}>
-                <span className="text-2xl">💻</span>
-              </div>
-            </div>
-          </div>
+        {/* Social Links */}
+        <div className="flex gap-3 justify-center">
+          {[
+            { icon: GithubLogo, href: "https://github.com/amandadevynaa", label: "GitHub" },
+            { icon: LinkedinLogo, href: "https://www.linkedin.com/in/amanda-devyana-73258938a", label: "LinkedIn" },
+            { icon: InstagramLogo, href: "https://instagram.com/amandadevyanaa", label: "Instagram" },
+          ].map(({ icon: Icon, href, label }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-10 h-10 rounded-lg bg-card-bg/80 backdrop-blur-md border border-cream-deep shadow-sm flex items-center justify-center text-brown-soft hover:text-accent hover:border-accent/40 transition-all duration-300"
+              aria-label={label}
+              id={`hero-social-${label.toLowerCase()}`}
+            >
+              <Icon size={20} weight="fill" />
+            </a>
+          ))}
         </div>
       </div>
 
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:block">
-        <div className="flex flex-col items-center gap-2 animate-bounce">
-          <span className="text-xs text-gray-500 uppercase tracking-wider">Scroll</span>
-          <div className="w-6 h-10 rounded-full border-2 border-gray-600 flex justify-center p-2">
-            <div className="w-1 h-3 bg-neon-pink rounded-full"></div>
-          </div>
-        </div>
-      </div>
     </section>
   );
 }

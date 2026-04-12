@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import { List, X } from "@phosphor-icons/react";
 
 const NAV_LINKS = [
@@ -23,36 +24,46 @@ export default function Navbar({ onContactClick }) {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-dark-bg/80 backdrop-blur-lg border-b border-white/5" : "bg-transparent"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        scrolled
+          ? "bg-cream/85 backdrop-blur-xl border-b border-cream-deep/60 shadow-sm"
+          : "bg-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-20">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="flex items-center justify-between h-16 sm:h-18">
           {/* Logo */}
-          <a href="#home" className="flex items-center gap-2 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-pink to-neon-dark flex items-center justify-center">
-              <span className="text-white font-bold text-lg">AD</span>
+          <a href="#home" className="flex items-center gap-2.5 group" id="nav-logo">
+            <div className="relative w-10 h-10 rounded-full overflow-hidden shadow-sm border border-cream-deep/60 bg-cream">
+              <Image 
+                src="/images/logo.png" 
+                alt="Logo" 
+                fill 
+                className="object-cover"
+                sizes="40px"
+              />
             </div>
-            <span className="text-white font-semibold text-lg hidden sm:block">
-              Amanda <span className="text-neon-pink">Devyana</span>
+            <span className="text-brown-dark font-semibold text-base hidden sm:block tracking-tight">
+              Amanda<span className="text-accent"> Devyana</span>
             </span>
           </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-1">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="text-gray-300 hover:text-white transition-colors text-sm font-medium"
+                className="text-brown-soft hover:text-brown-dark px-3.5 py-2 rounded-lg transition-colors text-sm font-medium hover:bg-cream-warm"
+                id={`nav-link-${link.label.toLowerCase()}`}
               >
                 {link.label}
               </a>
             ))}
             <button
               onClick={onContactClick}
-              className="btn-neon px-6 py-2.5 rounded-full text-sm font-semibold text-white"
+              className="btn-primary ml-3 px-5 py-2 rounded-lg text-sm font-semibold"
+              id="nav-contact-btn"
             >
               Contact
             </button>
@@ -61,40 +72,43 @@ export default function Navbar({ onContactClick }) {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white hover:bg-white/10 transition-colors"
+            className="md:hidden w-10 h-10 rounded-lg bg-cream-warm border border-cream-deep flex items-center justify-center text-brown-soft hover:text-brown-dark hover:bg-cream-deep transition-all"
             aria-label="Toggle menu"
+            id="nav-mobile-toggle"
           >
-            {menuOpen ? <X size={24} /> : <List size={24} />}
+            {menuOpen ? <X size={22} /> : <List size={22} />}
           </button>
         </div>
       </div>
 
       {/* Mobile Menu */}
-      {menuOpen && (
-        <div className="md:hidden bg-dark-bg/95 backdrop-blur-lg border-t border-white/5">
-          <div className="max-w-7xl mx-auto px-4 py-4 space-y-2">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                className="block px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-white/5 transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
-            <button
-              onClick={() => {
-                setMenuOpen(false);
-                onContactClick?.();
-              }}
-              className="w-full btn-neon px-4 py-3 rounded-lg text-white font-semibold"
+      <div
+        className={`md:hidden overflow-hidden transition-all duration-300 ${
+          menuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+        }`}
+      >
+        <div className="bg-cream/95 backdrop-blur-xl border-t border-cream-deep px-5 py-3 space-y-1">
+          {NAV_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={() => setMenuOpen(false)}
+              className="block px-4 py-3 rounded-lg text-brown-soft hover:text-brown-dark hover:bg-cream-warm transition-colors text-sm font-medium"
             >
-              Contact
-            </button>
-          </div>
+              {link.label}
+            </a>
+          ))}
+          <button
+            onClick={() => {
+              setMenuOpen(false);
+              onContactClick?.();
+            }}
+            className="w-full btn-primary px-4 py-3 rounded-lg font-semibold text-sm mt-2"
+          >
+            Contact
+          </button>
         </div>
-      )}
+      </div>
     </nav>
   );
 }

@@ -3,48 +3,32 @@
 import { Heart, GithubLogo, LinkedinLogo, InstagramLogo } from "@phosphor-icons/react";
 
 const SOCIAL_LINKS = [
-  { icon: GithubLogo, href: "https://github.com/amandadevyana", label: "GitHub" },
-  { icon: LinkedinLogo, href: "https://linkedin.com/in/amandadevyana", label: "LinkedIn" },
-  { icon: InstagramLogo, href: "https://instagram.com/amandadevyana", label: "Instagram" },
+  { icon: GithubLogo, href: "https://github.com/amandadevynaa", label: "GitHub" },
+  { icon: LinkedinLogo, href: "https://www.linkedin.com/in/amanda-devyana-73258938a", label: "LinkedIn" },
+  { icon: InstagramLogo, href: "https://instagram.com/amandadevyanaa", label: "Instagram" },
 ];
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/5 bg-dark-bg/50 backdrop-blur-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid md:grid-cols-3 gap-8 items-center">
+    <footer className="relative py-8 z-10 bg-cream/90 border-t border-cream-deep/60 backdrop-blur-md">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-4">
           {/* Brand */}
           <div className="text-center md:text-left">
-            <h3 className="text-xl font-bold text-white mb-2">
-              Amanda <span className="text-neon-pink">Devyana</span>
+            <h3 className="text-lg font-bold text-brown-dark tracking-tight mb-0.5">
+              Amanda <span className="text-accent">Devyana</span>
             </h3>
-            <p className="text-gray-400 text-sm">
+            <p className="text-brown-soft/70 text-sm">
               AI & Machine Learning Enthusiast
             </p>
           </div>
 
-          {/* Social Links */}
-          <div className="flex justify-center gap-4">
-            {SOCIAL_LINKS.map(({ icon: Icon, href, label }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-neon-pink hover:border-neon-pink/50 transition-all"
-                aria-label={label}
-              >
-                <Icon size={20} weight="fill" />
-              </a>
-            ))}
-          </div>
-
           {/* Copyright */}
           <div className="text-center md:text-right">
-            <p className="text-gray-500 text-sm flex items-center justify-center md:justify-end gap-1.5">
-              Made with <Heart weight="fill" className="text-neon-pink" /> by Amanda
+            <p className="text-brown-soft/80 text-sm flex items-center justify-center md:justify-end gap-1.5">
+              Made with <Heart weight="fill" className="text-accent" size={14} /> by Amanda
             </p>
-            <p className="text-gray-600 text-xs mt-1">
+            <p className="text-brown-soft/50 text-xs mt-0.5">
               &copy; {new Date().getFullYear()} All rights reserved
             </p>
           </div>
