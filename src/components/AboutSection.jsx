@@ -7,6 +7,7 @@ import {
   Code,
   Sparkle,
 } from "@phosphor-icons/react";
+import ProfileCard from "./ProfileCard";
 
 const STATS = [
   { icon: MapPin, label: "Semarang, Indonesia", desc: "Location" },
@@ -36,12 +37,11 @@ export default function AboutSection() {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* Image Side */}
           <div className="relative reveal-up" style={{ "--reveal-delay": "80ms" }}>
-            <div className="relative aspect-[4/5] max-w-sm mx-auto rounded-2xl overflow-hidden border border-cream-deep shadow-xl">
-              <Image
-                src="/images/image-26-03-05_01-28-36-673.webp"
-                alt="Amanda Devyana"
-                fill
-                className="object-cover"
+            <div className="max-w-sm mx-auto">
+              <ProfileCard 
+                onContactClick={() => {
+                  document.getElementById('footer')?.scrollIntoView({ behavior: 'smooth' });
+                }}
               />
             </div>
 

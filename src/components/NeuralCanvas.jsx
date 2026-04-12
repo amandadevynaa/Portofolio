@@ -22,6 +22,13 @@ export default function NeuralCanvas() {
     let dpr = Math.min(window.devicePixelRatio || 1, 1.25);
     const count = width < 768 ? 12 : 22;
     let isVisible = true;
+    let isInView = true;
+
+    // Intersection Observer to pause when not in view
+    const observer = new IntersectionObserver((entries) => {
+      isInView = entries[0].isIntersecting;
+    }, { threshold: 0.1 });
+    observer.observe(canvas);
 
     const setCanvasSize = () => {
       canvas.width = Math.floor(width * dpr);
@@ -62,7 +69,7 @@ export default function NeuralCanvas() {
     let raf;
     let lastFrame = 0;
     const animate = (now) => {
-      if (!isVisible) {
+      if (!isVisible || !isInView) {
         raf = requestAnimationFrame(animate);
         return;
       }
@@ -96,6 +103,7 @@ export default function NeuralCanvas() {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", onVisibilityChange);
+      observer.disconnect();
     };
   }, []);
 
