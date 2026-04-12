@@ -5,8 +5,8 @@ import { socialLinks as social } from "@/data/social";
 export default function ContactSection({ onOpenContact }) {
   return (
     <section id="contact" className="py-20 sm:py-24 relative overflow-hidden">
-      {/* Warm background */}
-      <div className="absolute inset-0 bg-cream-warm/50"></div>
+      {/* Seamless background band that fades from the transparent section above */}
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-cream-warm/50 to-transparent pointer-events-none"></div>
 
       {/* Decorative Background Bokeh */}
       <div className="absolute top-0 right-0 w-64 h-64 bg-accent/15 rounded-full blur-[80px] pointer-events-none"></div>

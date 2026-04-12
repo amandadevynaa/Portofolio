@@ -18,8 +18,8 @@ const STATS = [
 export default function AboutSection() {
   return (
     <section id="about" className="py-20 sm:py-24 lg:py-32 relative">
-      {/* Subtle warm background band */}
-      <div className="absolute inset-0 bg-cream-warm/50"></div>
+      {/* Subtle warm background band - faded at both top and bottom to prevent sharp boundaries */}
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-cream-warm/50 to-transparent pointer-events-none"></div>
 
       <div className="max-w-6xl mx-auto px-5 sm:px-8 relative">
         {/* Section Header */}

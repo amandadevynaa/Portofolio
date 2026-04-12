@@ -14,8 +14,8 @@ export default function ProjectsSection({ onOpenCertificates }) {
 
   return (
     <section id="projects" className="py-20 sm:py-24 relative overflow-hidden">
-      {/* Subtle warm background band */}
-      <div className="absolute inset-0 bg-cream-warm/50"></div>
+      {/* Seamless background band */}
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-cream-warm/50 to-transparent pointer-events-none"></div>
 
       {/* Decorative Background Bokeh */}
       <div className="absolute top-20 left-0 w-80 h-80 bg-accent/10 rounded-full blur-[100px] pointer-events-none"></div>
