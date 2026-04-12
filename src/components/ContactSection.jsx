@@ -8,9 +8,6 @@ export default function ContactSection({ onOpenContact }) {
       {/* Seamless background band that fades from the transparent section above */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-cream-warm/50 to-transparent pointer-events-none"></div>
 
-      {/* Decorative Background Bokeh */}
-      <div className="absolute top-0 right-0 w-64 h-64 bg-accent/15 rounded-full blur-[80px] pointer-events-none"></div>
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-rose-200/30 rounded-full blur-[100px] pointer-events-none"></div>
 
       <div className="max-w-2xl mx-auto px-5 sm:px-8 text-center relative z-10">
         {/* Header */}

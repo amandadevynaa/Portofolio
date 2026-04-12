@@ -11,8 +11,6 @@ export default function LearningSection() {
 
   return (
     <section id="learning" className="py-20 sm:py-24 relative overflow-hidden">
-      {/* Decorative Background Bokeh */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[800px] h-[500px] bg-rose-100/30 rounded-full blur-[140px] pointer-events-none"></div>
 
       <div className="max-w-3xl mx-auto px-5 sm:px-8 relative z-10">
         {/* Header */}

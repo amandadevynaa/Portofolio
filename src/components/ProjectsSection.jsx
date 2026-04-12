@@ -17,9 +17,6 @@ export default function ProjectsSection({ onOpenCertificates }) {
       {/* Seamless background band */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-cream-warm/50 to-transparent pointer-events-none"></div>
 
-      {/* Decorative Background Bokeh */}
-      <div className="absolute top-20 left-0 w-80 h-80 bg-accent/10 rounded-full blur-[100px] pointer-events-none"></div>
-      <div className="absolute -bottom-20 -right-20 w-[400px] h-[400px] bg-amber-100/40 rounded-full blur-[120px] pointer-events-none"></div>
 
       <div className="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
         {/* Header */}

@@ -5,9 +5,6 @@ import { skillCategories as skills } from "@/data/skills";
 export default function SkillsSection() {
   return (
     <section id="skills" className="py-20 sm:py-24 relative overflow-hidden">
-      {/* Decorative Background Bokeh */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-accent-light/15 rounded-full blur-[100px] pointer-events-none"></div>
-      <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-rose-200/30 rounded-full blur-[120px] pointer-events-none"></div>
 
       <div className="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
         {/* Header */}
