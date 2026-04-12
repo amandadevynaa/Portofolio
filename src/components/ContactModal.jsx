@@ -237,7 +237,7 @@ export default function ContactModal({ open, onClose }) {
               className="bg-transparent border-2 border-brown-dark/10 hover:border-accent hover:bg-cream-warm text-brown-dark flex-1 py-3.5 rounded-xl font-semibold flex items-center justify-center gap-2 transition-all text-sm"
               id="contact-modal-mailto"
             >
-              Kirim via Email Murni <PaperPlaneTilt size={16} />
+              Kirim via Email <PaperPlaneTilt size={16} />
             </button>
           </div>
         </form>
