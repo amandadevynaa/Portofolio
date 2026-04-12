@@ -1,128 +1,111 @@
 "use client";
 
-import { useCallback, useEffect } from "react";
+import Image from "next/image";
 import {
   MapPin,
-  Clock,
-  Buildings,
-  Devices,
-  FilePy,
-  BracketsCurly,
-  Database,
-  Brain,
-  GitBranch,
+  GraduationCap,
+  Code,
+  Sparkle,
 } from "@phosphor-icons/react";
-import ProfileCard from "./ProfileCard";
 
-
-
-const LOCATION_ITEMS = [
-  { icon: MapPin, label: "Semarang, Indonesia" },
-  { icon: Clock, label: "GMT+7 (WIB)" },
-  { icon: Buildings, label: "Hybrid" },
-  { icon: Devices, label: "AI Apps" },
-];
-
-const FLOATING_ICONS = [
-  { Icon: FilePy, top: "8%", left: "1%" },
-  { Icon: BracketsCurly, top: "20%", right: "2%" },
-  { Icon: Database, bottom: "25%", left: "-2%" },
-  { Icon: Brain, bottom: "8%", right: "1%" },
-  { Icon: GitBranch, top: "45%", left: "-3%" },
+const STATS = [
+  { icon: MapPin, label: "Semarang, ID", color: "text-neon-pink" },
+  { icon: GraduationCap, label: "UDINUS", color: "text-cyan-400" },
+  { icon: Code, label: "AI & ML", color: "text-purple-400" },
+  { icon: Sparkle, label: "Available", color: "text-green-400" },
 ];
 
 export default function AboutSection() {
   return (
-    <section id="about" className="py-24 relative">
+    <section id="about" className="py-20 sm:py-32 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section header */}
-        <div className="text-center mb-14 reveal-up">
-          <span className="text-neon-pink text-sm font-semibold tracking-widest uppercase block mb-2">
+        {/* Section Header */}
+        <div className="text-center mb-16">
+          <span className="text-neon-pink text-sm font-semibold tracking-wider uppercase">
             About Me
           </span>
-          <h2 className="text-4xl sm:text-5xl font-bold text-white mb-3">
-            Who <span className="text-gradient">Am I?</span>
+          <h2 className="text-4xl sm:text-5xl font-bold text-white mt-4">
+            Get To Know <span className="text-gradient">Me Better</span>
           </h2>
-          <div className="h-1 w-20 bg-neon-pink rounded-full mx-auto" />
         </div>
 
-        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
-          {/* 3D card */}
-          <div className="w-full lg:w-5/12 flex justify-center reveal-up" style={{ "--reveal-delay": "100ms" }}>
-            <div className="relative">
-              {/* Floating tool icons */}
-              {FLOATING_ICONS.map(({ Icon, ...pos }, i) => (
-                <span
-                  key={i}
-                  className="absolute text-neon-pink/40 text-2xl animate-float hidden lg:block"
-                  style={{
-                    ...pos,
-                    animationDelay: `${i * 0.4}s`,
-                    animationDuration: `${4 + i * 0.5}s`,
-                  }}
-                >
-                  <Icon weight="bold" />
-                </span>
-              ))}
-
-              <div className="cursor-pointer">
-                <ProfileCard
-                  name="Amanda Devyana"
-                  title="Informatics Student"
-                  handle="amandadevyna"
-                  status="Available"
-                  contactText="Collaborate"
-                  avatarUrl="/images/image-26-03-05_01-28-36-673.webp"
-                  showUserInfo={false}
-                  enableTilt={true}
-                  enableMobileTilt={true}
-                  behindGlowEnabled={true}
-                  behindGlowColor="rgba(125, 190, 255, 0.67)"
-                  iconUrl="/assets/demo/iconpattern.png"
-                  innerGradient="linear-gradient(145deg, #60496e8c 0%, #71C4FF44 100%)"
-                  className="w-full max-w-[400px]"
-                />
-              </div>
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          {/* Image Side */}
+          <div className="relative">
+            <div className="relative aspect-square max-w-md mx-auto rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+              <div className="absolute inset-0 bg-gradient-to-br from-neon-pink/20 via-transparent to-cyan-500/20"></div>
+              <Image
+                src="/images/image-26-03-05_01-28-36-673.webp"
+                alt="Amanda Devyana"
+                fill
+                className="object-cover"
+              />
             </div>
-          </div>
-
-          {/* Text */}
-          <div className="w-full lg:w-7/12 reveal-up" style={{ "--reveal-delay": "200ms" }}>
-            <h3 className="text-2xl font-bold text-white mb-4">
-              Amanda Devyana
-            </h3>
-            <p className="text-gray-400 mb-4 leading-relaxed">
-              Saya adalah mahasiswa Informatika Universitas Dian Nuswantoro
-              dengan minat mendalam di bidang AI, Machine Learning, dan Data
-              Science. Saat ini sedang antusias mempelajari Python, TensorFlow,
-              dan teknik analisis data modern.
-            </p>
-            <p className="text-gray-400 mb-6 leading-relaxed">
-              Meyakini bahwa data dan kecerdasan buatan dapat memberikan dampak
-              nyata. Terus mengasah keterampilan melalui proyek-proyek, kursus
-              daring, serta aktif mengikuti program seperti IDCamp dari Indosat
-              dan IBM SkillsBuild.
-            </p>
-
-            {/* Location row */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
-              {LOCATION_ITEMS.map(({ icon: Icon, label }) => (
+            
+            {/* Stats Cards */}
+            <div className="grid grid-cols-2 gap-4 mt-8 max-w-md mx-auto">
+              {STATS.map(({ icon: Icon, label, color }) => (
                 <div
                   key={label}
-                  className="bg-white/5 border border-white/10 rounded-xl px-3 py-3 flex flex-col items-center text-center gap-1"
+                  className="bg-white/5 border border-white/10 rounded-2xl p-4 backdrop-blur-sm hover:bg-white/10 transition-colors"
                 >
-                  <Icon weight="fill" className="text-neon-pink text-xl" />
-                  <span className="text-gray-300 text-xs">{label}</span>
+                  <Icon className={`${color} text-2xl mb-2`} weight="fill" />
+                  <p className="text-gray-300 text-sm font-medium">{label}</p>
                 </div>
               ))}
             </div>
+          </div>
 
-            <a
-              href="#contact"
-              className="btn-outline-neon px-8 py-3 rounded-full font-semibold inline-flex items-center gap-2"
-            >
-              Let&apos;s Collaborate
-            </a>
+          {/* Content Side */}
+          <div className="space-y-6">
+            <div>
+              <h3 className="text-3xl font-bold text-white mb-4">
+                Amanda Devyana Putri
+              </h3>
+              <p className="text-xl text-neon-pink font-semibold mb-6">
+                Informatics Student | AI Enthusiast
+              </p>
+            </div>
+
+            <div className="space-y-4 text-gray-400 leading-relaxed">
+              <p>
+                Saya adalah mahasiswa Informatika di Universitas Dian Nuswantoro 
+                dengan passion yang kuat di bidang Artificial Intelligence, Machine 
+                Learning, dan Data Science.
+              </p>
+              <p>
+                Saat ini fokus mempelajari Python, TensorFlow, dan berbagai teknik 
+                analisis data modern. Saya percaya bahwa AI dan data dapat memberikan 
+                dampak positif yang signifikan untuk menyelesaikan berbagai masalah 
+                di dunia nyata.
+              </p>
+              <p>
+                Aktif mengikuti berbagai program pembelajaran seperti IDCamp dari 
+                Indosat dan IBM SkillsBuild untuk terus mengasah kemampuan dan 
+                mengikuti perkembangan teknologi terkini.
+              </p>
+            </div>
+
+            {/* Skills Tags */}
+            <div className="flex flex-wrap gap-3 pt-4">
+              {["Python", "Machine Learning", "TensorFlow", "Data Analysis", "AI Development"].map((skill) => (
+                <span
+                  key={skill}
+                  className="px-4 py-2 bg-neon-pink/10 border border-neon-pink/30 rounded-full text-sm text-gray-300"
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+
+            <div className="pt-6">
+              <a
+                href="#contact"
+                className="btn-outline-neon px-8 py-3 rounded-full font-semibold inline-flex items-center gap-2"
+              >
+                Let&apos;s Connect
+              </a>
+            </div>
           </div>
         </div>
       </div>

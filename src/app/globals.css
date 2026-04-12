@@ -569,69 +569,7 @@ body.is-loading {
   }
 }
 
-@keyframes heroDrift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
 
-  50% {
-    transform: translate3d(0, -10px, 0);
-  }
-}
-
-@keyframes heroTooltipFloat {
-  0%,
-  100% {
-    transform: translate(-50%, 0);
-  }
-
-  50% {
-    transform: translate(-50%, -4px);
-  }
-}
-
-@keyframes heroSpin {
-  from {
-    transform: rotate(0deg);
-  }
-
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes heroSpinReverse {
-  from {
-    transform: rotate(360deg);
-  }
-
-  to {
-    transform: rotate(0deg);
-  }
-}
-
-@keyframes heroBadgeFloatA {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-
-  50% {
-    transform: translate3d(0, -7px, 0);
-  }
-}
-
-@keyframes heroBadgeFloatB {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-
-  50% {
-    transform: translate3d(0, 6px, 0);
-  }
-}
 
 /* ── Scroll Cue ── */
 .scroll-cue {
@@ -672,6 +610,32 @@ body.is-loading {
     transform: translate(-50%, 0);
     opacity: 0.9;
   }
+}
+
+/* ── Bounce Animation ── */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-bounce {
+  animation: bounce 2s ease-in-out infinite;
+}
+
+/* ── Ping Animation ── */
+@keyframes ping {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.animate-ping {
+  animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
 /* ── Reveal Animation ── */
