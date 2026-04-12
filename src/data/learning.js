@@ -1,17 +1,17 @@
 export const journeyItems = [
   {
-    period: "Jan 2026 - Present",
-    title: "AI Engineer Cohort (Internship)",
-    subtitle: "Pijak in collaboration with IBM SkillsBuild",
+    period: "Jan 2026 – Present",
+    title: "Pijak IBM (Credit Conversion Program)",
+    subtitle: "AI Engineer Competency Development",
     description:
-      "Participating in an internship alongside an AI Engineer bootcamp with structured learning from AI fundamentals and data processing to model implementation on industry case studies. My main focus is the end-to-end workflow: data preparation, model experimentation, evaluation, and building solution prototypes.",
+      "Participating in a credit conversion program in collaboration with IBM SkillsBuild, focused on developing AI Engineer competencies. Gaining structured knowledge starting from Artificial Intelligence fundamentals, data processing, to model implementation on real-world industry case studies. Focused on end-to-end workflow, including data preparation, model experimentation, evaluation, and developing AI-based solution prototypes.",
   },
   {
     period: "2025",
-    title: "IDCamp Scholarship Program 2025",
+    title: "IDCamp Dicoding 2025 (Indosat Scholarship Program)",
     subtitle: "Data Scientist Learning Path",
     description:
-      "Following the Data Scientist learning path intensively through the IDCamp scholarship. The material covers basic statistics, data wrangling, exploratory data analysis, data visualization, and building Machine Learning models for classification and prediction.",
+      "Completed the Data Scientist learning path through the IDCamp scholarship program organized by Indosat in collaboration with Dicoding. Gained knowledge in fundamental statistics, data wrangling, exploratory data analysis (EDA), data visualization, and machine learning model development for classification and prediction.",
   },
   {
     period: "2023 - Present",

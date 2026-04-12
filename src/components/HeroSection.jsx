@@ -81,7 +81,7 @@ export default function HeroSection() {
       {/* Content */}
       <div className="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 text-center pt-20 pb-24">
         {/* Greeting */}
-        <p className="text-lg sm:text-xl text-brown-soft font-medium mb-3">
+        <p className="text-lg sm:text-xl text-brown-soft font-semibold mb-3">
           Hello, I&apos;m
         </p>
 
@@ -92,13 +92,13 @@ export default function HeroSection() {
 
         {/* Typing Text */}
         <div className="h-10 sm:h-12 flex items-center justify-center mb-6">
-          <p className="text-lg sm:text-xl text-accent typing-cursor font-semibold">
+          <p className="text-lg sm:text-xl typing-cursor font-bold text-vibrant-animate">
             {text}
           </p>
         </div>
 
         {/* Description */}
-        <p className="text-base sm:text-lg text-brown-soft leading-relaxed max-w-xl mx-auto mb-10">
+        <p className="text-base sm:text-lg text-brown-soft leading-relaxed max-w-xl mx-auto mb-10 font-semibold">
           An Informatics student at UDINUS who is passionate about AI, Machine
           Learning, and Data Science. Building AI-based solutions with real impact.
         </p>

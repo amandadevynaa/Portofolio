@@ -18,17 +18,17 @@ export default function Footer() {
             <h3 className="text-lg font-bold text-brown-dark tracking-tight mb-0.5">
               Amanda <span className="text-accent">Devyana</span>
             </h3>
-            <p className="text-brown-soft/70 text-sm">
+            <p className="text-brown-soft text-sm">
               AI & Machine Learning Enthusiast
             </p>
           </div>
 
           {/* Copyright */}
           <div className="text-center md:text-right">
-            <p className="text-brown-soft/80 text-sm flex items-center justify-center md:justify-end gap-1.5">
+            <p className="text-brown-soft text-sm flex items-center justify-center md:justify-end gap-1.5">
               Made with <Heart weight="fill" className="text-accent" size={14} /> by Amanda
             </p>
-            <p className="text-brown-soft/50 text-xs mt-0.5">
+            <p className="text-brown-soft/70 text-xs mt-0.5">
               &copy; {new Date().getFullYear()} All rights reserved
             </p>
           </div>

@@ -9,7 +9,7 @@
   --color-cream-deep: #E8DCC9;
   --color-brown-dark: #2C1810;
   --color-brown-mid: #5C4033;
-  --color-brown-soft: #8B7355;
+  --color-brown-soft: #5D4B37;
   --color-card-bg: #FFFFFF;
   --font-sans: "Inter", sans-serif;
 
@@ -27,6 +27,22 @@
     from { opacity: 0; transform: scale(0.97); }
     to { opacity: 1; transform: scale(1); }
   }
+}
+
+/* ── Custom Utilities ── */
+.text-vibrant-animate {
+  background: linear-gradient(-45deg, #2C1810, #8B6914, #B8860B, #5C4033, #8B6914);
+  background-size: 300% 300%;
+  animation: gradientShift 4s ease infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 8px rgba(139, 105, 20, 0.3));
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 /* ── Base ── */

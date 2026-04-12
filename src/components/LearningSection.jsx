@@ -58,7 +58,7 @@ export default function LearningSection() {
                       <h3 className="text-base font-bold text-brown-dark group-hover:text-accent transition-colors">
                         {item.title}
                       </h3>
-                      <p className="text-brown-soft/70 text-sm">{item.subtitle}</p>
+                      <p className="text-brown-soft/90 text-sm">{item.subtitle}</p>
                     </div>
                     <CaretDown
                       weight="bold"
@@ -76,7 +76,7 @@ export default function LearningSection() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <div className="pt-3 text-brown-soft text-sm leading-relaxed">
+                    <div className="pt-3 text-brown-soft/90 text-sm leading-relaxed">
                       {item.description}
                     </div>
                   </div>

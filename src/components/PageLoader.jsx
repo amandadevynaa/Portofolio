@@ -58,7 +58,7 @@ export default function PageLoader() {
         <h2 className="text-xl font-bold text-brown-dark tracking-tight mb-1">
           Amanda Devyana
         </h2>
-        <p className="text-brown-soft/50 text-sm mb-6">Portfolio</p>
+        <p className="text-brown-soft text-sm mb-6">Portfolio</p>
 
         {/* Progress Tracker Widget */}
         <div className="relative mx-auto" style={{ width: 'min(280px, 60vw)' }}>

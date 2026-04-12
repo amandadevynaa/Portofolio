@@ -54,7 +54,7 @@ export default function AboutSection() {
                 >
                   <Icon className="text-accent text-lg mb-1.5" weight="fill" />
                   <p className="text-brown-dark text-sm font-medium">{label}</p>
-                  <p className="text-brown-soft/60 text-[11px]">{desc}</p>
+                  <p className="text-brown-soft/80 text-[11px]">{desc}</p>
                 </div>
               ))}
             </div>
@@ -71,21 +71,12 @@ export default function AboutSection() {
               </p>
             </div>
 
-            <div className="space-y-4 text-brown-soft leading-relaxed text-[15px]">
+            <div className="space-y-4 text-brown-soft leading-relaxed text-[16px]">
               <p>
-                I am an Informatics student at Universitas Dian Nuswantoro with a
-                strong passion for Artificial Intelligence, Machine Learning, and
-                Data Science.
+                Informatics student at Dian Nuswantoro University with a strong interest in Artificial Intelligence, Machine Learning, and Data Science. Experienced in using Python and TensorFlow for data processing and analysis to develop relevant and impactful solutions.
               </p>
               <p>
-                I am currently focused on learning Python, TensorFlow, and modern
-                data analysis techniques. I believe AI and data can create
-                meaningful positive impact in solving real-world problems.
-              </p>
-              <p>
-                I actively take part in learning programs such as IDCamp by
-                Indosat and IBM SkillsBuild to keep improving my skills and stay
-                current with technology trends.
+                I believe that leveraging AI and data can create meaningful solutions to real-world problems. Currently, I am actively enhancing my skills through programs such as IDCamp at Dicoding and IBM SkillsBuild to stay up-to-date with the latest technological advancements.
               </p>
             </div>
 
