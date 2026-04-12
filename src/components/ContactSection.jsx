@@ -1,6 +1,5 @@
 "use client";
 
-import { socialLinks as social } from "@/data/social";
 
 export default function ContactSection({ onOpenContact }) {
   return (
@@ -37,27 +36,6 @@ export default function ContactSection({ onOpenContact }) {
         >
           Say Hello 👋
         </button>
-
-        {/* Social links */}
-        <div
-          className="flex justify-center gap-3 mt-10 reveal-up flex-wrap"
-          style={{ "--reveal-delay": "240ms" }}
-        >
-          {social.map(({ label, href, Icon }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-card-bg border border-cream-deep hover:border-accent/40 hover:bg-accent/5 text-brown-soft hover:text-accent w-11 h-11 rounded-lg flex items-center justify-center text-lg transition-all duration-300"
-              aria-label={label}
-              id={`contact-social-${label.toLowerCase()}`}
-            >
-              <Icon weight="bold" />
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
+      </div>    </section>
   );
 }

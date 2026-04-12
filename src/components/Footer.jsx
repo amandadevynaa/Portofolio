@@ -18,11 +18,11 @@ const NAV_LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="relative z-10 w-full mt-10 md:mt-16 pt-32 pb-10 md:pt-48 md:pb-16 flex flex-col justify-end">
+    <footer className="relative z-10 w-full mt-10 md:mt-16 pt-32 pb-4 md:pt-48 md:pb-6 flex flex-col justify-end overflow-hidden">
       
       {/* The Scenery Background with Seamless Fade at the Top */}
       <div 
-        className="absolute inset-0 z-0 bg-cover bg-bottom bg-no-repeat pointer-events-none"
+        className="absolute inset-0 z-0 bg-cover bg-bottom bg-no-repeat pointer-events-none reveal-scale"
         style={{ 
           backgroundImage: "url('/images/punyaku.jpg')",
           maskImage: "linear-gradient(to bottom, transparent, black 25%, black 100%)",
@@ -40,8 +40,8 @@ export default function Footer() {
       ></div>
 
       {/* Footer Content */}
-      <div className="relative z-20 w-full max-w-6xl mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center md:text-left">
+      <div className="relative z-20 w-full px-6 md:px-12 lg:px-20 2xl:px-32 mb-0 sm:mb-2 text-white/90">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-end text-center md:text-left">
           
           {/* Brand */}
           <div className="space-y-1">
