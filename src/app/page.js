@@ -21,18 +21,6 @@ export default function Home() {
 
   return (
     <>
-      {/* Fixed Parallax Background for depth so it's not plain */}
-      <div 
-        className="fixed inset-0 pointer-events-none z-[0]"
-        style={{
-          backgroundImage: "url('/images/hero-bg.png')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          opacity: 0.25,
-          filter: "blur(2px) saturate(0.8)"
-        }}
-      ></div>
-
       <PageLoader />
       <SakuraCanvas />
       <Navbar onContactClick={() => setContactOpen(true)} />
