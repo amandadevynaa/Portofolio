@@ -1,5 +1,12 @@
 export const certificates = [
   {
+    title: "Belajar Machine Learning untuk Pemula",
+    issuer: "Dicoding",
+    year: "2026",
+    description: "Sertifikat Kelulusan Belajar Machine Learning untuk Pemula dari Dicoding.",
+    file: "/images/cert-ml.png",
+  },
+  {
     title: "Coursera AI",
     issuer: "Coursera",
     year: "2025",
